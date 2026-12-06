@@ -44,7 +44,7 @@ lemma range_open_eq {E : Type*} [TopologicalSpace E] {a b : E} (P : Path a b)
     range (fun t : {t : ℝ // 0 < t ∧ t < 1} =>
       P.toFun ⟨t.1, ⟨le_of_lt t.2.1, le_of_lt t.2.2⟩⟩) = range P.toFun \ {a, b} := by
   ext x
-  simp only [mem_range, mem_diff, mem_insert_iff, mem_singleton_iff]
+  simp only [mem_range, mem_diff, mem_insert_iff, mem_singleton_iff, not_or]
   constructor
   · rintro ⟨t, rfl⟩
     refine ⟨⟨_, rfl⟩, ?_, ?_⟩
@@ -129,7 +129,7 @@ theorem GeometricArcDrawing.exists_edgePath {V : Type*} [Fintype V] {G : SimpleG
         simpa [Path.symm] using hab
       have h3 := hinj h2
       simpa using congrArg unitInterval.symm h3
-    · show range ⇑(γ.cast hsrc.symm htgt.symm).symm = _
+    · change range ⇑(γ.cast hsrc.symm htgt.symm).symm = _
       rw [Path.symm_range]
       simpa using hrange
   · refine ⟨(γ.cast hsrc.symm htgt.symm).symm, ?_, ?_⟩
@@ -138,7 +138,7 @@ theorem GeometricArcDrawing.exists_edgePath {V : Type*} [Fintype V] {G : SimpleG
         simpa [Path.symm] using hab
       have h3 := hinj h2
       simpa using congrArg unitInterval.symm h3
-    · show range ⇑(γ.cast hsrc.symm htgt.symm).symm = _
+    · change range ⇑(γ.cast hsrc.symm htgt.symm).symm = _
       rw [Path.symm_range]
       simpa using hrange
   · exact ⟨γ.cast hsrc.symm htgt.symm, hinj, hrange⟩
