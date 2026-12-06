@@ -1,15 +1,50 @@
+/-
+Copyright (c) Meta Platforms, Inc. and affiliates.
+All rights reserved.
+
+This source code is licensed under the license found in the
+LICENSE file in the root directory of this source tree.
+-/
+
+/-
+Portions of this file are adapted from:
+
+`FormalConjectures/ErdosProblems/38.lean` (Formal Conjectures), for the conjecture statement.
+Copyright The Formal Conjectures Authors.
+Licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0).
+Authors: The Formal Conjectures Authors.
+-/
 module
 
-public import MathlibExt.NumberTheory.Erdos38Raw
+public import MathlibExt.NumberTheory.ErdosProblem38.Main
 public import MathlibExt.Combinatorics.Additive.Basis
 public import Mathlib.Combinatorics.Schnirelmann
 
+/-!
+# Erdős Problem 38
+
+There is a set `B ⊆ ℕ` that is not a weak additive basis (of any order) such that adding one
+element of `B` as a translate to any `A ⊆ ℕ` raises the interval counts of `A` by a density-dependent
+margin. `conjecture_holds` derives the registered statement from `ErdosProblem38.constructB` and
+`ErdosProblem38.density_increment` (Del Vecchio and Aristotle, Harmonic). The registered Lean
+statement uses `¬ B.IsWeakAddBasis`, which is weaker than the source's "not an asymptotic basis";
+the proof here proves the registered statement, via the sparseness of `constructB`.
+-/
+
 @[expose] public section
 
-open Set Erdos38
+open Set MathlibExt.NumberTheory.ErdosProblem38
 open scoped Pointwise
 
-namespace Erdos38Bridge
+namespace MathlibExt.NumberTheory.ErdosProblem38Wanted
+
+open Classical in
+/-- A non-basis whose single-point augmentations all boost interval counts. -/
+def conjecture : Prop :=
+  ∃ B : Set ℕ, ¬ B.IsWeakAddBasis ∧ ∃ f : ℝ → ℝ, (∀ α, 0 < α → α < 1 → f α > 0) ∧
+    ∀ (A : Set ℕ) (N : ℕ),
+      let α := schnirelmannDensity A
+      ∃ b ∈ B, (Ioc 0 N ∩ (A ∪ (A + {b}))).ncard ≥ (α + f α) * N
 
 lemma hSumset_eq_nsmul (m : ℕ) (B : Set ℕ) : hSumset m B = m • B := by
   induction m with
@@ -72,11 +107,9 @@ lemma one_mem_constructB (d : ShiftApproxData) : 1 ∈ constructB d := by
   simp [constructB]
 
 open Classical in
-theorem conjecture_holds :
-    ∃ B : Set ℕ, ¬ B.IsWeakAddBasis ∧ ∃ f : ℝ → ℝ, (∀ α, 0 < α → α < 1 → f α > 0) ∧
-      ∀ (A : Set ℕ) (N : ℕ),
-        let α := schnirelmannDensity A
-        ∃ b ∈ B, (Ioc 0 N ∩ (A ∪ (A + {b}))).ncard ≥ (α + f α) * N := by
+/-- Resolved: the Harmonic/Aristotle formalization of the Del Vecchio solution. -/
+public theorem conjecture_holds : conjecture := by
+  unfold conjecture
   obtain ⟨d⟩ := shift_approx_exists
   refine ⟨constructB d, not_weak_of_sparse (constructB_sparse d),
     fun α => if 0 < α ∧ α < 1 then erdos_f α else 0, ?_, ?_⟩
@@ -119,4 +152,4 @@ theorem conjecture_holds :
           · exact absurd (lt_of_le_of_ne hα1 h) h'
         rw [this]; simp
 
-end Erdos38Bridge
+end MathlibExt.NumberTheory.ErdosProblem38Wanted

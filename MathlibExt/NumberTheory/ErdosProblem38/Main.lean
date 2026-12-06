@@ -1,5 +1,24 @@
-/- leanprover/lean4:v4.33.0  mathlib v4.33.0 -/
-/- Original license: Apache 2.0. Note: This file has been modified. -/
+/-
+Authors: Matteo Del Vecchio, Aristotle (Harmonic)
+Released under Apache 2.0 license.
+
+Formalized from a solution by Liam Price and GPT 5.5 Pro
+-/
+
+/-
+Original license (from the source file): Apache 2.0. Note: This file has been modified.
+
+Adapted from `src/latest/ErdosProblems/Erdos38.lean` (plby/lean-proofs, commit 8822f7ddef), which is
+itself a modified copy of the Lean file linked below. Changes: the `module` header, `public import
+Mathlib`, `@[expose] public section` and the namespace `MathlibExt.NumberTheory.ErdosProblem38`; the
+version comment line, the trailing `#print axioms` lines and the final `alias` are dropped. For the
+Lean 4.36 / Mathlib version of this library: in `hoeffding_lemma` two bullets (`· rfl` and
+`· rw [smul_eq_mul, smul_eq_mul]`) and in `von_neumann_indicator` one `· rfl` bullet are deleted,
+since `convert ... using 1` no longer leaves goals for them; `constructB_not_basis` is split into
+`constructB_sparse` (the sparseness argument, with the final `apply not_basis_of_sparse` removed)
+and a one-line `constructB_not_basis := not_basis_of_sparse (constructB_sparse d)`.
+-/
+
 /-
 This is a Lean formalization of a solution to Erdős Problem 38.
 https://www.erdosproblems.com/forum/thread/38
@@ -16,12 +35,6 @@ URLs:
 - https://www.erdosproblems.com/forum/thread/38#post-6131
 - https://gist.githubusercontent.com/madeve-unipi/690d2bd8f6e8304ba8b456f9db559747/raw/481e3c35de8dce7af70ec440e4e121f084a61860/Erdos38.lean
 -/
-/-
-Authors: Matteo Del Vecchio, Aristotle (Harmonic)
-Released under Apache 2.0 license.
-
-Formalized from a solution by Liam Price and GPT 5.5 Pro
--/
 
 module
 
@@ -29,7 +42,7 @@ public import Mathlib
 
 @[expose] public section
 
-namespace Erdos38
+namespace MathlibExt.NumberTheory.ErdosProblem38
 
 /-!
 # Erdős Problem 38 — Complete Proof
@@ -2437,6 +2450,4 @@ theorem erdos_38 :
 
 end
 
-end Erdos38
-
-alias _root_.Erdos38.erdos_problem_38 := _root_.Erdos38.erdos_38
+end MathlibExt.NumberTheory.ErdosProblem38
