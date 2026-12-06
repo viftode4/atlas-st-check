@@ -18,6 +18,8 @@ public import MathlibExt.Combinatorics.UnitDistance.UnitCircleCyclicAngleData
 
 @[expose] public section
 
+set_option backward.isDefEq.respectTransparency false
+
 noncomputable section
 
 namespace MathlibExt.Combinatorics.UnitDistance
@@ -97,8 +99,8 @@ lemma UnitCircleCyclicAngleBasicOrder
     simpa [hnS] using hcard
   have hnpos : 0 < n := by omega
   have : NeZero n := ⟨Nat.ne_of_gt hnpos⟩
-  let : LinearOrder A := LinearOrder.lift' θ hθ_inj
-  let e : Fin n ≃o A := Fintype.orderIsoFinOfCardEq A rfl
+  let instLO : LinearOrder A := LinearOrder.lift' θ hθ_inj
+  let e := @Fintype.orderIsoFinOfCardEq A instLO _ _ rfl
   let shift : Equiv.Perm (Fin n) :=
     { toFun := fun i => i + 1
       invFun := fun i => i - 1
