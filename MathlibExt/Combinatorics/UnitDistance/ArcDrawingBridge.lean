@@ -85,15 +85,19 @@ theorem GeometricArcDrawing.exists_edgePath {V : Type*} [Fintype V] {G : SimpleG
     · intro a b hab
       have h2 : γ (unitInterval.symm a) = γ (unitInterval.symm b) := by
         simpa [Path.symm] using hab
-      exact unitInterval.symm_injective (hinj h2)
-    · rw [Path.symm_range]
+      have h3 := hinj h2
+      simpa using congrArg unitInterval.symm h3
+    · show range ⇑(γ.cast hsrc.symm htgt.symm).symm = _
+      rw [Path.symm_range]
       simpa using hrange
   · refine ⟨(γ.cast hsrc.symm htgt.symm).symm, ?_, ?_⟩
     · intro a b hab
       have h2 : γ (unitInterval.symm a) = γ (unitInterval.symm b) := by
         simpa [Path.symm] using hab
-      exact unitInterval.symm_injective (hinj h2)
-    · rw [Path.symm_range]
+      have h3 := hinj h2
+      simpa using congrArg unitInterval.symm h3
+    · show range ⇑(γ.cast hsrc.symm htgt.symm).symm = _
+      rw [Path.symm_range]
       simpa using hrange
   · exact ⟨γ.cast hsrc.symm htgt.symm, hinj, hrange⟩
 
