@@ -8,9 +8,17 @@ LICENSE file in the root directory of this source tree.
 
 module
 
-public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Finset.Card
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.Bound
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
 
 /-!
 # Averaging a deletion bound over random vertex samples
@@ -166,5 +174,3 @@ end
 end
 
 end MathlibExt.Geometry.SzemerediTrotter
-
-#min_imports

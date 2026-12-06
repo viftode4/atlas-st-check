@@ -8,9 +8,13 @@ LICENSE file in the root directory of this source tree.
 
 module
 
-public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib
+public import Mathlib.Analysis.Convex.Segment
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+import Mathlib.Analysis.Normed.Order.Lattice
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.Bound
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Tactic.ReduceModChar
 
 /-!
 # Sparse edge bound for crossing-free straight-line drawings, by a sweep
@@ -636,5 +640,3 @@ end
 end
 
 end MathlibExt.Geometry.SzemerediTrotter
-
-#min_imports
