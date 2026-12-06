@@ -1138,7 +1138,7 @@ private theorem mem_pointsOn {ℓ : Line} {p : Point} :
 private theorem pointsOn_nodup (ℓ : Line) : (pointsOn P onLine ℓ).Nodup :=
   Finset.sort_nodup _ _
 
-private def incidenceList (lines : List Line) : List (Point × Line) :=
+def incidenceList (lines : List Line) : List (Point × Line) :=
   lines.flatMap fun ℓ => (pointsOn P onLine ℓ).map fun p => (p, ℓ)
 
 private theorem incidenceList_nodup {lines : List Line} (hlines : lines.Nodup) :
@@ -1165,7 +1165,7 @@ private theorem incidenceList_toFinset [DecidableEq Line] :
   simp [incidenceList, List.mem_flatMap, List.mem_map, mem_pointsOn, and_assoc,
     and_left_comm, and_comm]
 
-private def orderedEdges : List (Point × Point) :=
+def orderedEdges : List (Point × Point) :=
   (L.toList.map (pointsOn P onLine)).flatMap fun points => points.zip (points.drop 1)
 
 private theorem orderedEdges_nodup
@@ -1189,7 +1189,7 @@ private theorem orderedEdges_lt {p q : Point} (h : (p, q) ∈ orderedEdges P L o
   obtain ⟨ℓ, _, rfl⟩ := List.mem_map.mp hpoints
   exact consecutivePairs_ordered (Finset.sortedLT_sort _).pairwise hpair
 
-private def unorderedEdges : Finset (Sym2 Point) :=
+def unorderedEdges : Finset (Sym2 Point) :=
   (orderedEdges P L onLine).toFinset.image fun pq => s(pq.1, pq.2)
 
 /-- The graph joining consecutive vertices of every line. -/
@@ -1311,11 +1311,11 @@ theorem planeCoordinates_injective : Injective planeCoordinates := by
   · exact congrArg Prod.fst h
   · exact congrArg Prod.snd h
 
-private theorem planeCoordinates_continuous : Continuous planeCoordinates :=
+theorem planeCoordinates_continuous : Continuous planeCoordinates :=
   (PiLp.proj (𝕜 := ℝ) 2 (fun _ : Fin 2 => ℝ) 0).continuous.prodMk
     (PiLp.proj (𝕜 := ℝ) 2 (fun _ : Fin 2 => ℝ) 1).continuous
 
-private def planeKey (p : Plane) : ℝ ×ₗ ℝ := toLex (planeCoordinates p)
+def planeKey (p : Plane) : ℝ ×ₗ ℝ := toLex (planeCoordinates p)
 
 noncomputable abbrev planeOrder (P : Finset Plane) : LinearOrder ↥P :=
   LinearOrder.lift' (fun p => planeKey p)
@@ -1570,18 +1570,18 @@ open Function Set
 
 attribute [local instance 2000] planeOrder planeLT planeLE planePartialOrder planePreorder
 
-private def planeIndex (P : Finset Plane) (p : ↥P) : ℕ :=
+def planeIndex (P : Finset Plane) (p : ↥P) : ℕ :=
   ((Fintype.orderIsoFinOfCardEq ↥P rfl).symm p).val
 
-private theorem planeIndex_strictMono (P : Finset Plane) : StrictMono (planeIndex P) :=
+theorem planeIndex_strictMono (P : Finset Plane) : StrictMono (planeIndex P) :=
   (Fintype.orderIsoFinOfCardEq ↥P rfl).symm.strictMono
 
-private abbrev Crossing (P : Finset Plane) := (ℝ × ℝ) × ↥P × ↥P × ↥P × ↥P
+abbrev Crossing (P : Finset Plane) := (ℝ × ℝ) × ↥P × ↥P × ↥P × ↥P
 
-private def planeVertices (P : Finset Plane) : ↥P → ℝ × ℝ :=
+def planeVertices (P : Finset Plane) : ↥P → ℝ × ℝ :=
   fun p => planeCoordinates (p : Plane)
 
-private def planeCrossings (P : Finset Plane) (L : Finset (AffineSubspace ℝ Plane)) :
+def planeCrossings (P : Finset Plane) (L : Finset (AffineSubspace ℝ Plane)) :
     Set (Crossing P) :=
   { (x, p, q, r, s) |
     (planeIncidenceGraph P L).Adj p q ∧ (planeIncidenceGraph P L).Adj r s ∧
@@ -1592,7 +1592,7 @@ private def planeCrossings (P : Finset Plane) (L : Finset (AffineSubspace ℝ Pl
     x ∈ range (planeEdgePath (p : Plane) (q : Plane)) ∧
     x ∈ range (planeEdgePath (r : Plane) (s : Plane)) ∧ x ∉ range (planeVertices P) }
 
-private theorem planeCrossings_finite (P : Finset Plane) (L : Finset (AffineSubspace ℝ Plane))
+theorem planeCrossings_finite (P : Finset Plane) (L : Finset (AffineSubspace ℝ Plane))
     (hline : ∀ ℓ ∈ L, ∃ a b : Plane, ℓ = affineSpan ℝ ({a, b} : Set Plane)) :
     (planeCrossings P L).Finite := by
   let Edges := {e : ↥P × ↥P × ↥P × ↥P //
