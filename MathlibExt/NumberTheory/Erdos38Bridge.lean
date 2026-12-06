@@ -1,6 +1,10 @@
-import MathlibExt.NumberTheory.Erdos38Raw
-import MathlibExt.Combinatorics.Additive.Basis
-import Mathlib.Combinatorics.Schnirelmann
+module
+
+public import MathlibExt.NumberTheory.Erdos38Raw
+public import MathlibExt.Combinatorics.Additive.Basis
+public import Mathlib.Combinatorics.Schnirelmann
+
+@[expose] public section
 
 open Set Erdos38
 open scoped Pointwise

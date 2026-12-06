@@ -23,7 +23,11 @@ Released under Apache 2.0 license.
 Formalized from a solution by Liam Price and GPT 5.5 Pro
 -/
 
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 namespace Erdos38
 
@@ -2430,8 +2434,6 @@ theorem erdos_38 :
   · intro A hα0 hα1 N hN
     exact density_increment d A N hN hα0 hα1
 
-#print axioms erdos_38
--- 'Erdos38.erdos_problem_38' depends on axioms: [propext, choice, Quot.sound]
 
 end
 
