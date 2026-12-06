@@ -230,7 +230,6 @@ lemma hoeffding_lemma (M : ℕ) (f : Fin M → ℝ)
           (a := (1 + f i) / 2) (b := (1 - f i) / 2)
           (Set.mem_univ t) (Set.mem_univ (-t)) hleft_nonneg hright_nonneg hsum
       convert hconv using 1
-      · rfl
       · congr 1
         simp [smul_eq_mul]
         ring
@@ -607,7 +606,6 @@ lemma von_neumann_indicator (M N d : ℕ) (hM : 0 < M) (hMN : 2 * N ≤ M)
           Finset.le_sup' (fun l => ‖∑ s ∈ Icc 1 d, (a s : ℂ) * omegaPrim M ^ (s * l)‖)
             (Finset.mem_range.mpr hM) |> le_trans (by positivity)))
       (by positivity : 0 ≤ (M : ℝ)⁻¹) using 1
-    · rfl
     · have hMpos : 0 < (M : ℝ) := Nat.cast_pos.mpr hM
       have hsqrtM : √(M : ℝ) ≠ 0 := (Real.sqrt_ne_zero hMpos.le).2 hMpos.ne'
       field_simp [hsqrtM, hMpos.ne']
