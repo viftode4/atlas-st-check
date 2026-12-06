@@ -1217,7 +1217,8 @@ lemma bad_approx_count_lt (m : ℕ) (hm : 20 ≤ m) :
         · erw [Finset.sum_Ico_eq_sum_range]
           norm_num [mul_comm, Finset.sum_range, shiftL]
           exact Finset.sum_congr rfl fun _ _ => by
-            rw [mul_left_comm, mul_inv_cancel₀ (by positivity), mul_one]
+            have hc : ((m : ℝ) ^ 3 * 128 + 1) ≠ 0 := by positivity
+            field_simp
             ring_nf
     -- Apply Hoeffding to the centered sine function.
     obtain ⟨g, hg₁, hg₂, hg₃⟩ := h_centered
