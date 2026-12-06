@@ -1943,7 +1943,8 @@ lemma not_basis_of_sparse {B : Set ℕ}
 
 set_option linter.flexible false in
 /-- The constructed B is not an additive basis. -/
-theorem constructB_not_basis (d : ShiftApproxData) : ¬IsAdditiveBasis (constructB d) := by
+theorem constructB_sparse (d : ShiftApproxData) :
+    ∀ h : ℕ, Tendsto (fun N => (countIn (constructB d) N : ℝ) ^ h / N) atTop (nhds 0) := by
   -- To establish sparsity of B, we set A = {n | ∃ m, 0 < m ∧ n ∈ d.shifts m}.
   set A := {n | ∃ m, 0 < m ∧ n ∈ d.shifts m} with hA_def
   -- By definition of $A$, we know that for any $h$, $(countIn A N)^h / N \to 0$ as $N \to \infty$.
@@ -1991,13 +1992,16 @@ theorem constructB_not_basis (d : ShiftApproxData) : ¬IsAdditiveBasis (construc
     convert h_expand using 2
     rw [ add_comm, add_pow ]
     norm_num [ mul_comm ]
-  apply not_basis_of_sparse
   intro h
   specialize hB_sparse h
   refine squeeze_zero (fun N => by positivity) (fun N => ?_) hB_sparse
   gcongr
   norm_cast
   aesop
+
+/-- The constructed B is not an additive basis. -/
+theorem constructB_not_basis (d : ShiftApproxData) : ¬IsAdditiveBasis (constructB d) :=
+  not_basis_of_sparse (constructB_sparse d)
 
 end
 
