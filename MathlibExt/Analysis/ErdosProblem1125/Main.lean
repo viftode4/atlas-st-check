@@ -7,15 +7,18 @@ Authors: Stefano Rocca, Aristotle (Harmonic)
 -/
 
 /-
+Original license (from the source file): Apache 2.0. Note: This file has been modified.
+
 Adapted from `src/latest/ErdosProblems/Erdos1125.lean` (plby/lean-proofs, commit 8822f7ddef), which
-is itself a modified copy of the Lean file linked below. Changes: the `module` header and imports,
-the namespace `MathlibExt.Analysis.ErdosProblem1125`, `public section`; for the Lean 4.36 / Mathlib
+is itself a modified copy of the Lean file linked below. Changes: the `module` header, `public
+import`s, `@[expose] public section` and the namespace `MathlibExt.Analysis.ErdosProblem1125`; the
+version comment line and the trailing `#print axioms` lines are dropped. For the Lean 4.36 / Mathlib
 version of this library: the import `Mathlib.Tactic.LinearCombinationPrime` became
-`Mathlib.Tactic.LinearCombination`, `HSetPow` is declared with result type `ℝ → Prop` (its set form
-is the new `HSetPowSet`), the `Nat.strong_induction_on` case is named `ind`,
-`linear_combination'` became `linear_combination`, `set_option maxHeartbeats 1000000` is set for
-`second_interpolation_bound` (with a comment saying why), one `show` is a `change`, and the `n = 1`
-step of `lemma1` is rewritten.
+`Mathlib.Tactic.LinearCombination`; `HSetPow` is declared with result type `ℝ → Prop` (its set form
+is the new `HSetPowSet`, used where the source wrote `x ∈ HSetPow N H`, with `change` steps before
+`apply` and `induction`); the `Nat.strong_induction_on` case is named `ind`; `linear_combination'`
+became `linear_combination`; `set_option maxHeartbeats 1000000` is set for
+`second_interpolation_bound` (with a comment saying why); the `n = 1` step of `lemma1` is rewritten.
 -/
 
 /-
