@@ -355,17 +355,21 @@ theorem GeometricArcDrawing.exists_graphDrawing {V : Type*} [Fintype V] {G : Sim
         subst hx
         have hq : qOf p = x₁ := by rw [← hpx₁]; exact hqOf x₁
         have hne' := arcEdge_ne h₁ h₂ hne
-        simp only [Finset.mem_sigma, Finset.mem_powersetCard, hq]
-        refine ⟨(D.intersectionPoints_spec x₁).2 ⟨_, _, hne', hx₁, hx₂⟩, ?_, ?_⟩
+        refine Finset.mem_sigma.2 ⟨?_, Finset.mem_powersetCard.2 ⟨?_, ?_⟩⟩
+        · show qOf p ∈ D.intersectionPoints
+          rw [hq]
+          exact (D.intersectionPoints_spec x₁).2 ⟨_, _, hne', hx₁, hx₂⟩
         · intro e he
           simp only [Finset.mem_insert, Finset.mem_singleton] at he
+          show e ∈ Finset.univ.filter fun e : G.edgeFinset => qOf p ∈ D.edgeRelativeInterior e
+          rw [hq]
           simp only [Finset.mem_filter, Finset.mem_univ, true_and]
           rcases he with rfl | rfl
           · rw [heOf]; exact hx₁
           · rw [heOf]; exact hx₂
-        · rw [Finset.card_pair, heOf, heOf]
-          exact hne'
-          rw [heOf, heOf]; exact hne'
+        · show ({eOf u₁ v₁, eOf u₂ v₂} : Finset G.edgeFinset).card = 2
+          rw [heOf u₁ v₁ h₁, heOf u₂ v₂ h₂]
+          exact Finset.card_pair hne'
       · rintro ⟨p, u₁, v₁, u₂, v₂⟩ hr ⟨p', u₁', v₁', u₂', v₂'⟩ hr' hf
         simp only [Finset.mem_coe, Set.Finite.mem_toFinset] at hr hr'
         obtain ⟨h₁, h₂, o₁, o₂, o₁₂, hne, hp1, hp2, hpv⟩ := (hS p u₁ v₁ u₂ v₂).1 hr
