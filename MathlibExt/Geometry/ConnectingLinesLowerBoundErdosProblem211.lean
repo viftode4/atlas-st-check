@@ -1065,3 +1065,5 @@ theorem connectingLinesAtLeastLinearInKN_holds : connectingLinesAtLeastLinearInK
 end
 
 end MathlibExt.Geometry.ConnectingLinesLowerBoundErdosProblem211Wanted
+
+#min_imports
