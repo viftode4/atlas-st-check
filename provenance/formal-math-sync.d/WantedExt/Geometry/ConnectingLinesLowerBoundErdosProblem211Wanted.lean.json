@@ -1,0 +1,12 @@
+{
+  "rows": [
+    {
+      "path": "WantedExt/Geometry/ConnectingLinesLowerBoundErdosProblem211Wanted.lean",
+      "backport": "pending",
+      "disposition": "diverged",
+      "published_sha256": "ad306bd1e9d748ff2c28c9b36d3655d02e85a7d7bcee7d4c78cd6f8b2186c2e9",
+      "rationale": "Move the proved `connectingLinesAtLeastLinearInKN_holds`, and the definitions it uses, to MathlibExt/Geometry/ConnectingLinesLowerBoundErdosProblem211.lean and re-export them here.",
+      "upstream_sha256": "c0f6dc5ff05fcc29477b4e2019d82954a0883b90a2a82d0164a47a18bf8a23e0"
+    }
+  ]
+}

@@ -29,7 +29,7 @@ It is adapted to this repository's Szemerédi–Trotter statement and the Lean m
 
 @[expose] public section
 
-namespace MathlibExt.Geometry.ConnectingLinesLowerBoundErdosProblem211
+namespace MathlibExt.Geometry.ConnectingLinesLowerBoundErdosProblem211Wanted
 
 open scoped Real
 
@@ -1018,7 +1018,15 @@ def connectingLinesAtLeastLinearInKN : Prop :=
       ((s : Set (EuclideanSpace ℝ (Fin 2))) ∩ L).ncard ≤ n - k) →
     c * k * n ≤ (connectingLines s).ncard
 
-/-- **Beck's theorem on connecting lines** (Erdős Problem 211). -/
+/--
+Resolved true: Beck, and independently Szemerédi and Trotter, proved that `n` points of `ℝ²` with at
+most `n - k` on a line determine at least `c k n` lines for an absolute `c > 0`;
+erdosproblems.com/211 lists the problem as proved. Source: T. F. Bloom, Erdős Problems, Problem
+#211, https://www.erdosproblems.com/211 (status PROVED); resolution: J. Beck, On the lattice
+property of the plane and some problems of Dirac, Motzkin and Erdős in combinatorial geometry,
+Combinatorica 3 (1983), 281-297; E. Szemerédi and W. T. Trotter, Extremal problems in discrete
+geometry, Combinatorica 3 (1983), 381-392, https://doi.org/10.1007/BF02579184.
+-/
 theorem connectingLinesAtLeastLinearInKN_holds : connectingLinesAtLeastLinearInKN := by
   obtain ⟨C, hC, h⟩ := erdos_211_nat
   refine ⟨1 / C, by positivity, ?_⟩
@@ -1054,8 +1062,6 @@ theorem connectingLinesAtLeastLinearInKN_holds : connectingLinesAtLeastLinearInK
   calc 1 / (C : ℝ) * k * n = ((k : ℝ) * n) / C := by ring
     _ ≤ _ := by rw [div_le_iff₀ hCpos]; linarith
 
-#print axioms connectingLinesAtLeastLinearInKN_holds
-
 end
 
-end MathlibExt.Geometry.ConnectingLinesLowerBoundErdosProblem211
+end MathlibExt.Geometry.ConnectingLinesLowerBoundErdosProblem211Wanted
