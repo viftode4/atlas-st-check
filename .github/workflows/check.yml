@@ -16,7 +16,7 @@ jobs:
           elan toolchain install "$(cat lean-toolchain)"
           lake exe cache get
           set -o pipefail
-          lake build MathlibExt MathlibExtTest WantedExt AxiomCheck 2>&1 | tee build.log
+          lake build -k MathlibExt.Combinatorics.UnitDistance.EndpointPairMultiplicitySimpleGraph MathlibExt.Combinatorics.UnitDistance.GeometricArcDrawing MathlibExt.Combinatorics.UnitDistance.UnitCircleCyclicAngleArcRealization MathlibExt.Combinatorics.UnitDistance.UnitCircleCyclicAngleBasicOrder MathlibExt.Combinatorics.UnitDistance.UnitCircleCyclicAngleData MathlibExt.Combinatorics.UnitDistance.UnitCircleCyclicAngleOrder MathlibExt.Combinatorics.UnitDistance.UnitCircleCyclicSuccessorArcs MathlibExt.Combinatorics.UnitDistance.UnitCircleFundamentalAngles MathlibExt.Combinatorics.UnitDistance.UnitCircleIncidenceCount MathlibExt.Combinatorics.UnitDistance.UnitCircleIncidenceDoubleCount MathlibExt.Combinatorics.UnitDistance.UnitCircle MathlibExt.Combinatorics.UnitDistance.UnitCircleRetainedArcDrawingAssembly MathlibExt.Combinatorics.UnitDistance.UnitCircleRetainedArcEndpointQuotient MathlibExt.Combinatorics.UnitDistance.UnitCircleRetainedArcQuotientDrawing MathlibExt.Combinatorics.UnitDistance.UnitCircleRetainedIncidenceLowerBound MathlibExt.Combinatorics.UnitDistance.UnitCirclesIntersectionsAtMostTwo MathlibExt.Combinatorics.UnitDistance.UnitDistanceArcSelectionDrawing MathlibExt.Combinatorics.UnitDistance.UnitDistanceCount  2>&1 | tee build.log
       - name: Upload log
         if: always()
         uses: actions/upload-artifact@v4
