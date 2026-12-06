@@ -63,7 +63,6 @@ lemma ncard_eq_unionTranslateCount (A : Set ℕ) (b N : ℕ) :
   congr 1
   ext x
   simp only [Finset.coe_filter, Finset.mem_Ioc, mem_inter_iff, mem_Ioc, mem_setOf_eq]
-  tauto
 
 lemma one_mem_constructB (d : ShiftApproxData) : 1 ∈ constructB d := by
   simp [constructB]
@@ -80,21 +79,36 @@ theorem conjecture_holds :
   · intro α h0 h1
     simp only [h0, h1, and_self, if_true]
     exact erdos_f_pos h0 h1
-  · intro A N
-    intro α
-    refine ⟨1, one_mem_constructB d, ?_⟩
-    rw [ncard_eq_unionTranslateCount]
+  · intro A N α
     by_cases hin : 0 < α ∧ α < 1
-    · simp only [hin, and_self, if_true]
-      rcases Nat.eq_zero_or_pos N with rfl | hN
-      · simp
-      · have := density_increment d A N hN hin.1 hin.2
-        sorry
-    · simp only [hin, if_false, add_zero]
+    · rcases Nat.eq_zero_or_pos N with rfl | hN
+      · refine ⟨1, one_mem_constructB d, ?_⟩
+        simp
+      · obtain ⟨b, hb, h⟩ := density_increment d A N hN hin.1 hin.2
+        refine ⟨b, hb, ?_⟩
+        rw [ncard_eq_unionTranslateCount]
+        have e : (fun α : ℝ => if 0 < α ∧ α < 1 then erdos_f α else 0) α = erdos_f α := by
+          simp [hin]
+        rw [e]
+        exact h
+    · refine ⟨1, one_mem_constructB d, ?_⟩
+      rw [ncard_eq_unionTranslateCount]
+      have e : (fun α : ℝ => if 0 < α ∧ α < 1 then erdos_f α else 0) α = 0 := by
+        simp [hin]
+      rw [e, add_zero]
       have hα0 : 0 ≤ α := schnirelmannDensity_nonneg
       have hα1 : α ≤ 1 := schnirelmannDensity_le_one
       by_cases h : α = 1
-      · sorry
+      · have hA : ({0}ᶜ : Set ℕ) ⊆ A := schnirelmannDensity_eq_one_iff.1 h
+        have hc : countIn A N = N := by
+          unfold countIn
+          have : (Finset.Ioc 0 N).filter (fun a => a ∈ A) = Finset.Ioc 0 N := by
+            apply Finset.filter_true_of_mem
+            intro a ha
+            exact hA (by simp; have := (Finset.mem_Ioc.1 ha).1; omega)
+          rw [this]; simp
+        rw [h, one_mul]
+        exact_mod_cast hc ▸ unionTranslateCount_ge_countIn A 1 N
       · have : α = 0 := by
           rcases not_and_or.1 hin with h' | h'
           · linarith
