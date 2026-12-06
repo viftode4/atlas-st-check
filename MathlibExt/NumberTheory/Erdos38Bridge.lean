@@ -8,7 +8,7 @@ namespace Erdos38Bridge
 
 lemma hSumset_eq_nsmul (m : ℕ) (B : Set ℕ) : hSumset m B = m • B := by
   induction m with
-  | zero => simp [hSumset]
+  | zero => simp only [hSumset, zero_nsmul]; exact Set.singleton_zero
   | succ m ih => rw [hSumset, ih, succ_nsmul]
 
 lemma nsmul_subset_succ {S : Set ℕ} (h0 : 0 ∈ S) (m : ℕ) : m • S ⊆ (m + 1) • S := by
