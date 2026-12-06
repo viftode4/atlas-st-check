@@ -54,6 +54,6 @@ theorem szemerediTrotter :
         (((P ×ˢ L).filter fun x => x.1 ∈ x.2).card : ℝ) ≤
           C * ((P.card : ℝ) ^ (2 / 3 : ℝ) * (L.card : ℝ) ^ (2 / 3 : ℝ) +
             (P.card : ℝ) + (L.card : ℝ)) :=
-  IncidenceAlgebra.szemerediTrotter_benchmark
+  IncidenceAlgebra.szemerediTrotter_plane
 
 end MathlibExt.Geometry.SzemerediTrotter

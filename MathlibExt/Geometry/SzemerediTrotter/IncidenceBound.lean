@@ -20,7 +20,7 @@ The incidence graph of a finite set of points and lines in the plane is drawn wi
 segments, and the drawing is shown to have at most `|L| ^ 2` crossings. Combining this with the
 cubic crossing lower bound that follows from the sparse edge bound for crossing-free edge
 subsets (proved by a left-to-right sweep) gives the Szemerédi–Trotter incidence bound
-`IncidenceAlgebra.szemerediTrotter_benchmark`.
+`IncidenceAlgebra.szemerediTrotter_plane`.
 -/
 
 @[expose] public section
@@ -1401,7 +1401,7 @@ theorem planeIncidenceGraph_no_vertex_on_segment
   · rw [segment_symm]
     exact ordered hqp hadj.symm hwq hwp
 
-/-- The benchmark uses paths in the two real coordinates of the Euclidean plane. -/
+/-- Drawings use paths in the two real coordinates of the Euclidean plane. -/
 noncomputable def planeEdgePath (u v : Plane) : Path (planeCoordinates u) (planeCoordinates v) :=
   (Path.segment u v).map planeCoordinates_continuous
 
@@ -1612,7 +1612,7 @@ private theorem planeCrossings_finite (P : Finset Plane) (L : Finset (AffineSubs
   obtain ⟨hpq, hrs, _, _, _, hne, hxpq, hxrs, _⟩ := hx
   exact mem_iUnion.mpr ⟨⟨(p, q, r, s), hpq, hrs, hne⟩, x, ⟨hxpq, hxrs⟩, rfl⟩
 
-/-- The benchmark drawing joining consecutive points on each input line. -/
+/-- The drawing joining consecutive points on each input line. -/
 def planeIncidenceDrawing (P : Finset Plane) (L : Finset (AffineSubspace ℝ Plane))
     (hline : ∀ ℓ ∈ L, ∃ a b : Plane, ℓ = affineSpan ℝ ({a, b} : Set Plane)) :
     GraphDrawing (planeIncidenceGraph P L) := by
@@ -1742,7 +1742,7 @@ theorem planeIncidenceDrawing_numCrossings_le (P : Finset Plane)
   simpa only [Fintype.card_coe, Fintype.card_prod, pow_two] using
     Fintype.card_le_of_injective toLines hinj
 
-/-- The minimum over benchmark drawings is bounded by the straight-line drawing. -/
+/-- The minimum over drawings is bounded by the straight-line drawing. -/
 theorem planeIncidenceGraph_crossingNumber_le (P : Finset Plane)
     (L : Finset (AffineSubspace ℝ Plane))
     (hline : ∀ ℓ ∈ L, ∃ a b : Plane, ℓ = affineSpan ℝ ({a, b} : Set Plane)) :
@@ -1766,7 +1766,7 @@ open Set Function
 
 namespace PlanarSweep
 
-/-- A crossing-free edge subset of a straight-line benchmark drawing has at
+/-- A crossing-free edge subset of a straight-line drawing has at
 most three times as many edges as the number of vertices supporting it. -/
 theorem straightLine_edge_bound {V : Type*} [Fintype V] [DecidableEq V]
     {G : SimpleGraph V} [DecidableRel G.Adj] (D : GraphDrawing G)
@@ -1970,7 +1970,7 @@ theorem szemerediTrotter_of_incidence_crossing_inequality
         (mul_le_mul_of_nonneg_right hK1 (Nat.cast_nonneg L.card))
     _ = _ := by ring
 
-/-- The planar edge bound for crossing-free edge subsets implies the benchmark theorem. -/
+/-- The planar edge bound for crossing-free edge subsets implies the incidence bound. -/
 theorem szemerediTrotter_of_planar_edge_bound
     (hplanar : ∀ (P : Finset Plane) (L : Finset (AffineSubspace ℝ Plane))
         (hline : ∀ ℓ ∈ L, ∃ a b : Plane, ℓ = affineSpan ℝ ({a, b} : Set Plane))
@@ -2008,8 +2008,8 @@ theorem planeCoordinates_image_segment (u v : Plane) :
       map_smul' := fun c x => by simp [planeCoordinates] }
   exact image_segment ℝ f.toAffineMap u v
 
-/-- Szemerédi–Trotter for the benchmark statement. -/
-theorem szemerediTrotter_benchmark :
+/-- The Szemerédi–Trotter incidence bound for points and lines in the plane. -/
+theorem szemerediTrotter_plane :
     ∃ C : ℝ, 0 < C ∧
       ∀ P : Finset Plane, ∀ L : Finset (AffineSubspace ℝ Plane),
         (∀ ℓ ∈ L, ∃ a b : Plane, a ≠ b ∧ ℓ = affineSpan ℝ ({a, b} : Set Plane)) →
