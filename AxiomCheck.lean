@@ -1,0 +1,4 @@
+import MathlibExt.Geometry.RichLinesSzemerediTrotterErdosProblem1069
+
+#print axioms MathlibExt.Geometry.SzemerediTrotter.szemerediTrotter
+#print axioms MathlibExt.Geometry.RichLinesSzemerediTrotterErdosProblem1069Wanted.richLinesBound_holds

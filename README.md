@@ -1,0 +1,1 @@
+Scratch check for a Lean port of the Szemerédi–Trotter theorem and Erdős Problem 1069 intended for a pull request to facebookresearch/atlas-lean. It builds the new modules with that repository's pinned Lean and Mathlib versions and its Lean options. Not a library.
