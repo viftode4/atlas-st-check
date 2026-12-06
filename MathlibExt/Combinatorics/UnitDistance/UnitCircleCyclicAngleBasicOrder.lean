@@ -18,8 +18,6 @@ public import MathlibExt.Combinatorics.UnitDistance.UnitCircleCyclicAngleData
 
 @[expose] public section
 
-set_option backward.isDefEq.respectTransparency false
-
 noncomputable section
 
 namespace MathlibExt.Combinatorics.UnitDistance
@@ -99,8 +97,19 @@ lemma UnitCircleCyclicAngleBasicOrder
     simpa [hnS] using hcard
   have hnpos : 0 < n := by omega
   have : NeZero n := ⟨Nat.ne_of_gt hnpos⟩
-  let instLO : LinearOrder A := LinearOrder.lift' θ hθ_inj
-  let e := @Fintype.orderIsoFinOfCardEq A instLO _ _ rfl
+  let T : Finset ℝ := Finset.univ.image θ
+  have hTcard : T.card = n := by
+    simp only [T]
+    rw [Finset.card_image_of_injective _ hθ_inj]
+    rfl
+  let f : Fin n ≃o T := T.orderIsoOfFin hTcard
+  have hset : (T : Set ℝ) = Set.range θ := by
+    simp [T, Finset.coe_image]
+  let e : Fin n ≃ A :=
+    f.toEquiv.trans ((Equiv.setCongr hset).trans (Equiv.ofInjective θ hθ_inj).symm)
+  have hθe : ∀ i : Fin n, θ (e i) = (f i : ℝ) := by
+    intro i
+    exact Equiv.apply_ofInjective_symm hθ_inj _
   let shift : Equiv.Perm (Fin n) :=
     { toFun := fun i => i + 1
       invFun := fun i => i - 1
@@ -116,8 +125,8 @@ lemma UnitCircleCyclicAngleBasicOrder
     fun x => if shift (e.symm x) = 0 then θ (succ x) + 2 * Real.pi else θ (succ x)
   have hθ_strict : StrictMono (fun i : Fin n => θ (e i)) := by
     intro i j hij
-    change θ (e i) < θ (e j)
-    exact e.strictMono hij
+    rw [hθe, hθe]
+    exact f.strictMono hij
   have hshift_apply : ∀ i : Fin n, shift i = i + 1 := by
     intro i
     rfl
