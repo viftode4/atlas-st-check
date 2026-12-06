@@ -379,3 +379,5 @@ end
 end
 
 end MathlibExt.Geometry.SzemerediTrotter
+
+#min_imports
