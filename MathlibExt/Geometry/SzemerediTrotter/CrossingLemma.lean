@@ -10,6 +10,8 @@ module
 
 public import Mathlib.Basic.Real.ENatENNReal
 public import MathlibExt.Geometry.SzemerediTrotter.Drawing
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Algebra.Order.Floor.Extended
 import MathlibExt.Geometry.SzemerediTrotter.CrossingSampling
 

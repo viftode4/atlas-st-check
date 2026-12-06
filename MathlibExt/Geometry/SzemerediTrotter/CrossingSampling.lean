@@ -10,6 +10,8 @@ module
 
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Finset.Card
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.RingTheory.PiTensorProduct
 import Mathlib.RingTheory.WittVector.IsPoly

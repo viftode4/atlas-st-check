@@ -10,6 +10,8 @@ module
 
 public import Mathlib.Analysis.Convex.Segment
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.Normed.Order.Lattice
 import Mathlib.RingTheory.WittVector.IsPoly
 import Mathlib.Tactic.Bound

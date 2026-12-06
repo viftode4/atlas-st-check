@@ -10,6 +10,8 @@ module
 
 public import MathlibExt.Geometry.SzemerediTrotter.CrossingLemma
 public import MathlibExt.Geometry.SzemerediTrotter.PlaneIncidenceDrawing
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Algebra.Order.Archimedean.Real.Hom
 import Mathlib.RingTheory.WittVector.IsPoly
 import Mathlib.Tactic.Basify
