@@ -8,6 +8,8 @@ LICENSE file in the root directory of this source tree.
 
 module
 
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib
 
 /-!
@@ -376,5 +378,3 @@ end
 end
 
 end MathlibExt.Geometry.SzemerediTrotter
-
-#min_imports

@@ -10,6 +10,8 @@ module
 
 public import MathlibExt.Geometry.SzemerediTrotter.Drawing
 public import MathlibExt.Geometry.SzemerediTrotter.IncidenceCounting
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib
 
 /-!
@@ -493,5 +495,3 @@ end
 end
 
 end MathlibExt.Geometry.SzemerediTrotter
-
-#min_imports
