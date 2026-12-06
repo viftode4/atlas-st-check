@@ -1,4 +1,13 @@
 /-
+Copyright (c) 2026 Matteo Del Vecchio, Harmonic. All rights reserved.
+Released under Apache 2.0 license (https://www.apache.org/licenses/LICENSE-2.0), as stated in the
+header of `src/latest/ErdosProblems/Erdos38.lean` in plby/lean-proofs (commit 8822f7ddef), from
+which this file is taken with the changes listed below.
+Authors: Matteo Del Vecchio, Aristotle (Harmonic)
+-/
+
+/-
+Header of the source file, verbatim:
 Authors: Matteo Del Vecchio, Aristotle (Harmonic)
 Released under Apache 2.0 license.
 
@@ -16,7 +25,10 @@ Lean 4.36 / Mathlib version of this library: in `hoeffding_lemma` two bullets (`
 `· rw [smul_eq_mul, smul_eq_mul]`) and in `von_neumann_indicator` one `· rfl` bullet are deleted,
 since `convert ... using 1` no longer leaves goals for them; `constructB_not_basis` is split into
 `constructB_sparse` (the sparseness argument, with the final `apply not_basis_of_sparse` removed)
-and a one-line `constructB_not_basis := not_basis_of_sparse (constructB_sparse d)`.
+a one-line `constructB_not_basis := not_basis_of_sparse (constructB_sparse d)`; and in
+`bad_approx_count_lt` the step `rw [mul_left_comm, mul_inv_cancel₀ (by positivity), mul_one]` is
+replaced by `have hc : ... ≠ 0 := by positivity; field_simp` (the `rw` no longer matches once the
+declarations live in the new namespace).
 -/
 
 /-
