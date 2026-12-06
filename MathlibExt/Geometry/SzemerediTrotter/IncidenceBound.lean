@@ -6,8 +6,12 @@ This source code is licensed under the license found in the
 LICENSE file in the root directory of this source tree.
 -/
 
+module
+
+public import MathlibExt.Geometry.SzemerediTrotter.Drawing
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib
-import MathlibExt.Geometry.SzemerediTrotter.Drawing
 
 /-!
 # Crossing bounds for point-line incidence drawings
@@ -18,6 +22,8 @@ cubic crossing lower bound that follows from the sparse edge bound for crossing-
 subsets (proved by a left-to-right sweep) gives the Szemerédi–Trotter incidence bound
 `IncidenceAlgebra.szemerediTrotter_benchmark`.
 -/
+
+@[expose] public section
 
 namespace MathlibExt.Geometry.SzemerediTrotter
 

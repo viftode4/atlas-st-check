@@ -6,9 +6,11 @@ This source code is licensed under the license found in the
 LICENSE file in the root directory of this source tree.
 -/
 
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import MathlibExt.Geometry.SzemerediTrotter.IncidenceBound
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import MathlibExt.Geometry.SzemerediTrotter.IncidenceBound
 
 /-!
 # The Szemerédi–Trotter theorem
@@ -32,6 +34,8 @@ and `n` lines has at most `n ^ 2` crossings. See `MathlibExt/Geometry/SzemerediT
 * L. A. Székely, *Crossing numbers and hard Erdős problems in discrete geometry*, Combinatorics,
   Probability and Computing 6 (1997), 353–358.
 -/
+
+@[expose] public section
 
 namespace MathlibExt.Geometry.SzemerediTrotter
 

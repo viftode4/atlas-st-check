@@ -6,9 +6,11 @@ This source code is licensed under the license found in the
 LICENSE file in the root directory of this source tree.
 -/
 
-import Mathlib.Combinatorics.SimpleGraph.Finite
-import Mathlib.Data.ENat.Lattice
-import Mathlib.Topology.Path
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Finite
+public import Mathlib.Data.ENat.Lattice
+public import Mathlib.Topology.Path
 
 /-!
 # Drawings of graphs in the plane by continuous arcs
@@ -30,6 +32,8 @@ is the number of recorded crossings and `CrossingNumber G` is the infimum over a
 * `SzemerediTrotter.GraphDrawing.numCrossings`: the number of crossings of a drawing.
 * `SzemerediTrotter.CrossingNumber`: the minimum number of crossings over all drawings.
 -/
+
+@[expose] public section
 
 namespace MathlibExt.Geometry.SzemerediTrotter
 

@@ -1,5 +1,5 @@
 name = "atlas-st-check"
-defaultTargets = ["MathlibExt", "MathlibExtTest", "AxiomCheck"]
+defaultTargets = ["MathlibExt", "MathlibExtTest", "WantedExt", "AxiomCheck"]
 
 [leanOptions]
 autoImplicit = false
@@ -20,6 +20,10 @@ globs = ["MathlibExt.+"]
 [[lean_lib]]
 name = "MathlibExtTest"
 globs = ["MathlibExtTest.+"]
+
+[[lean_lib]]
+name = "WantedExt"
+globs = ["WantedExt.+"]
 
 [[lean_lib]]
 name = "AxiomCheck"

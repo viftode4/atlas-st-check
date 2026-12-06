@@ -6,9 +6,11 @@ This source code is licensed under the license found in the
 LICENSE file in the root directory of this source tree.
 -/
 
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import MathlibExt.Geometry.SzemerediTrotter
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import MathlibExt.Geometry.SzemerediTrotter
 
 /-
 # Bounding `k`-rich lines (Erdős Problem 1069)
@@ -18,6 +20,8 @@ containing at least `k` of the points is, provided `k ≤ n^{1/2}`, `≪ n² / k
 
 The result follows from the Szemerédi–Trotter theorem `MathlibExt.Geometry.SzemerediTrotter.szemerediTrotter`.
 -/
+
+@[expose] public section
 
 namespace MathlibExt.Geometry.RichLinesSzemerediTrotterErdosProblem1069Wanted
 
