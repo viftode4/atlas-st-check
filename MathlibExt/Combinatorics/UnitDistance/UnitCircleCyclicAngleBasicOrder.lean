@@ -125,6 +125,7 @@ lemma UnitCircleCyclicAngleBasicOrder
     fun x => if shift (e.symm x) = 0 then θ (succ x) + 2 * Real.pi else θ (succ x)
   have hθ_strict : StrictMono (fun i : Fin n => θ (e i)) := by
     intro i j hij
+    show θ (e i) < θ (e j)
     rw [hθe, hθe]
     exact f.strictMono hij
   have hshift_apply : ∀ i : Fin n, shift i = i + 1 := by
