@@ -92,21 +92,24 @@ theorem SzemerediTrotter :
     unfold LineIncidences
     refine Finset.card_bij (fun x _ => (x.1, x.2.1)) ?_ ?_ ?_
     · intro x hx
-      simp only [Finset.mem_filter, Finset.mem_product, Finset.mem_map,
-        Function.Embedding.coeFn_mk] at hx ⊢
-      exact ⟨⟨hx.1.1, x.2, hx.1.2, rfl⟩, hx.2⟩
-    · intro x hx y hy hxy
-      simp only [Prod.mk.injEq] at hxy
-      exact Prod.ext hxy.1 (Subtype.ext hxy.2)
+      obtain ⟨hx1, hmem⟩ := Finset.mem_filter.1 hx
+      obtain ⟨hp, hl⟩ := Finset.mem_product.1 hx1
+      exact Finset.mem_filter.2 ⟨Finset.mem_product.2 ⟨hp, Finset.mem_map.2 ⟨x.2, hl, rfl⟩⟩, hmem⟩
+    · intro x _ y _ hxy
+      exact Prod.ext (congrArg Prod.fst hxy) (Subtype.ext (congrArg Prod.snd hxy))
     · intro y hy
-      simp only [Finset.mem_filter, Finset.mem_product, Finset.mem_map,
-        Function.Embedding.coeFn_mk] at hy
-      obtain ⟨⟨hp, m, hm, rfl⟩, hmem⟩ := hy
-      exact ⟨(y.1, m), by simp [Finset.mem_filter, Finset.mem_product, hp, hm, hmem], rfl⟩
+      obtain ⟨hy1, hmem⟩ := Finset.mem_filter.1 hy
+      obtain ⟨hp, hm⟩ := Finset.mem_product.1 hy1
+      obtain ⟨m, hm', hmy⟩ := Finset.mem_map.1 hm
+      have hmy' : m.1 = y.2 := hmy
+      refine ⟨(y.1, m), Finset.mem_filter.2 ⟨Finset.mem_product.2 ⟨hp, hm'⟩, ?_⟩, ?_⟩
+      · show y.1 ∈ m.1
+        rw [hmy']; exact hmem
+      · exact Prod.ext rfl hmy'
   rw [hinc]
   simp only [Finset.card_map] at h
   calc _ ≤ _ := h
-    _ = _ := by rw [Real.mul_rpow (by positivity) (by positivity)]; ring_nf
+    _ = _ := by rw [Real.mul_rpow (by positivity) (by positivity)]
 
 /-- The real Euclidean plane. -/
 abbrev Point := EuclideanSpace ℝ (Fin 2)
@@ -1022,10 +1025,11 @@ theorem connectingLinesAtLeastLinearInKN_holds : connectingLinesAtLeastLinearInK
     intro ℓ
     have := hcap ℓ.1 ℓ.2.2
     have e : ((s : Set Point) ∩ (ℓ.1 : Set Point)).ncard = richness s ℓ := by
-      rw [← Set.ncard_coe_finset]
-      unfold richness
-      congr 1
-      ext p; simp
+      have hset : (s : Set Point) ∩ (ℓ.1 : Set Point) =
+          ((s.filter fun p => p ∈ (ℓ.1 : Set Point) : Finset Point) : Set Point) := by
+        ext p; simp
+      rw [hset, Set.ncard_coe_finset]
+      rfl
     omega
   have h1 := h n k s hk hkn hcard hrich
   have himg : connectingLines s =
