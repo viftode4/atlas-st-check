@@ -25,7 +25,7 @@ noncomputable section
 
 namespace MathlibExt.Combinatorics.UnitDistance
 
-open SzemerediTrotter Set
+open MathlibExt.Geometry.SzemerediTrotter Set
 
 /-- The standard identification of the Euclidean plane with `ℝ × ℝ`. -/
 def toProd (x : EuclideanSpace ℝ (Fin 2)) : ℝ × ℝ := (x 0, x 1)

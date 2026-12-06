@@ -103,10 +103,10 @@ lemma UnitCircleCyclicAngleBasicOrder
     rw [Finset.card_image_of_injective _ hθ_inj]
     rfl
   let f : Fin n ≃o T := T.orderIsoOfFin hTcard
-  have hset : (T : Set ℝ) = Set.range θ := by
-    simp [T, Finset.coe_image]
+  have hset : ∀ x : ℝ, x ∈ T ↔ x ∈ Set.range θ := by
+    intro x; simp [T]
   let e : Fin n ≃ A :=
-    f.toEquiv.trans ((Equiv.setCongr hset).trans (Equiv.ofInjective θ hθ_inj).symm)
+    f.toEquiv.trans ((Equiv.subtypeEquivRight hset).trans (Equiv.ofInjective θ hθ_inj).symm)
   have hθe : ∀ i : Fin n, θ (e i) = (f i : ℝ) := by
     intro i
     exact Equiv.apply_ofInjective_symm hθ_inj _
