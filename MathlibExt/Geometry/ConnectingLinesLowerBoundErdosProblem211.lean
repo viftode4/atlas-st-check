@@ -11,7 +11,16 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import MathlibExt.Geometry.SzemerediTrotter
-import Mathlib
+import Mathlib.Algebra.Order.Star.Real
+import Mathlib.RingTheory.PiTensorProduct
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.Monotonicity.Lemmas
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.ReduceModChar
+import Mathlib.Topology.Sheaves.Presheaf
+import Std.Tactic.BVDecide.Normalize.Prop
 
 /-
 # Beck's theorem on connecting lines (Erdős Problem 211)
@@ -1065,5 +1074,3 @@ theorem connectingLinesAtLeastLinearInKN_holds : connectingLinesAtLeastLinearInK
 end
 
 end MathlibExt.Geometry.ConnectingLinesLowerBoundErdosProblem211Wanted
-
-#min_imports
