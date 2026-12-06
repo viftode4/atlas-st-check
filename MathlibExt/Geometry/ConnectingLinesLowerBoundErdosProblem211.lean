@@ -96,15 +96,17 @@ theorem SzemerediTrotter :
       obtain ⟨hp, hl⟩ := Finset.mem_product.1 hx1
       exact Finset.mem_filter.2 ⟨Finset.mem_product.2 ⟨hp, Finset.mem_map.2 ⟨x.2, hl, rfl⟩⟩, hmem⟩
     · intro x _ y _ hxy
-      exact Prod.ext (congrArg Prod.fst hxy) (Subtype.ext (congrArg Prod.snd hxy))
+      have h1 : x.1 = y.1 := (Prod.mk.inj hxy).1
+      have h2 : x.2.1 = y.2.1 := (Prod.mk.inj hxy).2
+      exact Prod.ext h1 (Subtype.ext h2)
     · intro y hy
       obtain ⟨hy1, hmem⟩ := Finset.mem_filter.1 hy
       obtain ⟨hp, hm⟩ := Finset.mem_product.1 hy1
       obtain ⟨m, hm', hmy⟩ := Finset.mem_map.1 hm
       have hmy' : m.1 = y.2 := hmy
       refine ⟨(y.1, m), Finset.mem_filter.2 ⟨Finset.mem_product.2 ⟨hp, hm'⟩, ?_⟩, ?_⟩
-      · show y.1 ∈ m.1
-        rw [hmy']; exact hmem
+      · have : y.1 ∈ m.1 := by rw [hmy']; exact hmem
+        exact this
       · exact Prod.ext rfl hmy'
   rw [hinc]
   simp only [Finset.card_map] at h
