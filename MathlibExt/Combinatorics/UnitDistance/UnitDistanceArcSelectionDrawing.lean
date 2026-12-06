@@ -7,7 +7,7 @@ LICENSE file in the root directory of this source tree.
 -/
 
 /-
-Ported from plby/lean-proofs (`Util/IncidenceGeometry/UnitDistanceArcSelectionDrawing.lean`, Apache 2.0, by Codex and Boris
+Ported from plby/lean-proofs (`Util/IncidenceGeometry/UnitDistanceArcSelectionDrawing.lean`, no licence file upstream, used with attribution, by Codex and Boris
 Alexeev) to this repository's Lean version and module system.
 -/
 
