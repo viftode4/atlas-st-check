@@ -233,7 +233,6 @@ lemma hoeffding_lemma (M : ℕ) (f : Fin M → ℝ)
       · congr 1
         simp [smul_eq_mul]
         ring
-      · rw [smul_eq_mul, smul_eq_mul]
     assumption
   refine le_trans ( Finset.sum_le_sum fun i _ => h_convex i ) ?_
   norm_num [ Finset.sum_add_distrib, ← Finset.sum_div _ _ _, ← Finset.sum_mul, hf_mean ]
