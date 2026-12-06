@@ -202,7 +202,7 @@ theorem richLinesBound_holds : richLinesBound := by
   have hcount : k * F.card ≤ ((P.product F).filter fun x => x.1 ∈ x.2).card :=
     incidence_ge P F k fun ℓ hℓ => (Finset.mem_filter.mp hℓ).2
   have hI := hST P F hline
-  simp only at hI
+  try simp only at hI
   have hk0 : (0 : ℝ) ≤ k := Nat.cast_nonneg k
   have hkpos : (0 : ℝ) < k := by exact_mod_cast (by omega : 0 < k)
   have hkn' : (k : ℝ) ^ 2 ≤ P.card := (Real.le_sqrt' hkpos).mp hkn

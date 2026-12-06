@@ -21,6 +21,7 @@ example (C : ℝ) (hC : 0 < C) (P : Finset (EuclideanSpace ℝ (Fin 2))) :
     Finset.card_empty]
   positivity
 
+open Classical in
 /-- The Szemerédi–Trotter theorem is available under its name. -/
 example : ∃ C : ℝ, 0 < C ∧ ∀ (P : Finset (EuclideanSpace ℝ (Fin 2)))
     (L : Finset (AffineSubspace ℝ (EuclideanSpace ℝ (Fin 2)))),
