@@ -183,7 +183,7 @@ private lemma vtx_lt {m i d : ℕ} (hi : i < 2 * m) (hd : d < 2 * m) : vtx m i d
 private lemma dst_lt {m i v : ℕ} (hi : i < 2 * m) (hv : v < 2 * m) : dst m i v < 2 * m := by
   unfold dst; split_ifs <;> omega
 
-private lemma dst_eq_zero {m i v : ℕ} (hi : i < 2 * m) (hv : v < 2 * m) :
+private lemma dst_eq_zero {m i v : ℕ} (hi : i < 2 * m) (_hv : v < 2 * m) :
     dst m i v = 0 ↔ v = i := by
   unfold dst; split_ifs <;> omega
 
@@ -241,7 +241,7 @@ private lemma isTree_of_parent {V : Type*} [Finite V] (G : SimpleGraph V) (r : V
         exact SimpleGraph.Reachable.refl _
       · exact (SimpleGraph.Adj.reachable (hadj v hvr)).trans (ih _ (hv ▸ hρ v hvr) _ rfl)
   have hconn : G.Connected := by
-    haveI : Nonempty V := ⟨r⟩
+    have : Nonempty V := ⟨r⟩
     exact ⟨fun u v => (hreach _ u rfl).trans (hreach _ v rfl).symm⟩
   rw [SimpleGraph.isTree_iff_connected_and_card]
   refine ⟨hconn, ?_⟩
@@ -259,7 +259,7 @@ private lemma isTree_of_parent {V : Type*} [Finite V] (G : SimpleGraph V) (r : V
           Finset.mem_univ, and_true]
         exact ⟨v, hv, by rw [hp, Sym2.eq_swap]⟩
   have h2 : Nat.card G.edgeSet ≤ Fintype.card V - 1 := by
-    rw [Set.Nat.card_coe_set_eq]
+    rw [Nat.card_coe_set_eq]
     calc Set.ncard G.edgeSet
         ≤ Set.ncard (((Finset.univ.erase r).image (fun v => s(v, par v)) :
             Finset (Sym2 V)) : Set (Sym2 V)) :=
@@ -296,11 +296,11 @@ private lemma countP_chain {V : Type*} (q : V → Prop) [DecidablePred q] (R : V
       have ih' := ih (List.isChain_cons_cons.1 hl).2
       by_cases ha : q a
       · have hb : ¬ q b := fun hb => hR a b hab ⟨ha, hb⟩
-        simp only [hd, hb, ha, if_true, if_false] at ih' ⊢
-        simp [List.countP_cons, hb, ha] at ih' ⊢
+        simp only [hd, hb, ha, ↓reduceIte] at ih' ⊢
+        simp [hb, ha] at ih' ⊢
         omega
-      · simp only [hd, ha, if_false] at ih' ⊢
-        simp [List.countP_cons, ha] at ih' ⊢
+      · simp only [hd, ha, ↓reduceIte] at ih' ⊢
+        simp [ha] at ih' ⊢
         by_cases hb : q b <;> simp [hb] at ih' ⊢ <;> omega
 
 private lemma not_hamPath {n : ℕ} (H : SimpleGraph (Fin n)) (I : Finset (Fin n))
@@ -321,7 +321,7 @@ private lemma not_hamPath {n : ℕ} (H : SimpleGraph (Fin n)) (I : Finset (Fin n
     ext x
     simp [hp.mem_support]
   have h3 : hd (fun x => x ∈ I) p.support ≤ 1 := by
-    unfold hd; split <;> split_ifs <;> omega
+    unfold hd; split <;> (try split_ifs) <;> omega
   omega
 
 private lemma not_hamCycle {n : ℕ} (H : SimpleGraph (Fin n)) (I : Finset (Fin n))
@@ -442,7 +442,7 @@ private lemma card_le_of_tree {V : Type*} [Fintype V] (T : Finset (Sym2 V))
   classical
   have h1 := h.connected.card_vert_le_card_edgeSet_add_one
   have h2 : Nat.card (SimpleGraph.fromEdgeSet (T : Set (Sym2 V))).edgeSet ≤ T.card := by
-    rw [Set.Nat.card_coe_set_eq, ← Set.ncard_coe_finset T]
+    rw [Nat.card_coe_set_eq, ← Set.ncard_coe_finset T]
     apply Set.ncard_le_ncard _ (Finset.finite_toSet T)
     rw [SimpleGraph.edgeSet_fromEdgeSet]
     exact Set.diff_subset
@@ -459,7 +459,7 @@ private lemma oneTree_card_ge {n : ℕ} (v₀ : Fin n) (A T : Finset (Sym2 (Fin 
     Nat.card_le_card_of_injective _
       (SimpleGraph.Embedding.mapEdgeSet (SimpleGraph.Embedding.induce {v | v ≠ v₀})).injective
   have h3 : Nat.card G.edgeSet ≤ (T.filter fun e => v₀ ∉ e).card := by
-    rw [Set.Nat.card_coe_set_eq, ← Set.ncard_coe_finset]
+    rw [Nat.card_coe_set_eq, ← Set.ncard_coe_finset]
     apply Set.ncard_le_ncard _ (Finset.finite_toSet _)
     rw [hG, SimpleGraph.edgeSet_fromEdgeSet]
     intro e he
@@ -670,24 +670,36 @@ private lemma oneE_succ (m : ℕ) :
   simp only [weight, Finset.sum_const, nsmul_eq_mul, mul_one]
   exact_mod_cast key
 
-private lemma mem_Ici (u : VV m) : u ∈ Finset.Ici (hubV m) ↔ 2 * m ≤ u.val := by
-  first
-  | exact Finset.mem_Ici.trans Iff.rfl
-  | (rw [Finset.mem_Ici, Fin.le_def]; exact Iff.rfl)
-  | simp [Finset.mem_Ici, Fin.le_def, hubV]
+/-- The vertices outside the clique part: the independent set `Y`. -/
+private def Yset (m : ℕ) : Finset (VV m) := Finset.univ.filter (fun u => 2 * m ≤ u.val)
 
-private lemma card_Ici (m : ℕ) : (Finset.Ici (hubV m)).card = 2 * m + 2 := by
-  first
-  | (rw [Fin.card_Ici]
-     change 4 * m + 2 - 2 * m = 2 * m + 2
-     omega)
-  | (simp [hubV]; omega)
+private lemma mem_Yset (u : VV m) : u ∈ Yset m ↔ 2 * m ≤ u.val := by
+  simp [Yset]
+
+private lemma card_Yset (m : ℕ) : (Yset m).card = 2 * m + 2 := by
+  have h : Yset m = (Finset.univ : Finset (Fin (2 * m + 2))).image
+      (fun j => (⟨2 * m + j.val, by have := j.isLt; omega⟩ : VV m)) := by
+    ext u
+    rw [mem_Yset, Finset.mem_image]
+    constructor
+    · intro hu
+      refine ⟨⟨u.val - 2 * m, by have := u.isLt; omega⟩, Finset.mem_univ _, Fin.ext ?_⟩
+      change 2 * m + (u.val - 2 * m) = u.val
+      omega
+    · rintro ⟨j, -, rfl⟩
+      change 2 * m ≤ 2 * m + j.val
+      omega
+  rw [h, Finset.card_image_of_injective, Finset.card_univ, Fintype.card_fin]
+  intro a b hab
+  have h' := congrArg Fin.val hab
+  change 2 * m + a.val = 2 * m + b.val at h'
+  exact Fin.ext (by omega)
 
 private lemma not_ham_union (T : Fin m → Finset (Sym2 (VV m)))
     (hT : ∀ i e, e ∈ T i → ∃ a b : VV m, e = s(a, b) ∧ (a.val < 2 * m ∨ b.val < 2 * m)) :
     ¬ HasHamiltonianPath (unionGraph T) ∧ ¬ HasHamiltonianCycle (unionGraph T) := by
   have hI : ∀ u v, (unionGraph T).Adj u v →
-      u ∉ Finset.Ici (hubV m) ∨ v ∉ Finset.Ici (hubV m) := by
+      u ∉ Yset m ∨ v ∉ Yset m := by
     intro u v h
     rw [unionGraph, SimpleGraph.fromEdgeSet_adj] at h
     obtain ⟨h1, -⟩ := h
@@ -695,10 +707,10 @@ private lemma not_ham_union (T : Fin m → Finset (Sym2 (VV m)))
     obtain ⟨i, -, hi⟩ := h1
     obtain ⟨a, b, hab, hlt⟩ := hT i _ hi
     rw [Sym2.eq_iff] at hab
-    rw [mem_Ici, mem_Ici]
+    rw [mem_Yset, mem_Yset]
     rcases hab with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> omega
-  exact ⟨not_hamPath _ _ hI (by rw [card_Ici]; omega),
-    not_hamCycle _ _ hI (by rw [card_Ici]; omega)⟩
+  exact ⟨not_hamPath _ _ hI (by rw [card_Yset]; omega),
+    not_hamCycle _ _ hI (by rw [card_Yset]; omega)⟩
 
 private lemma treeE_hT (i : Fin m) (e : Sym2 (VV m)) (he : e ∈ treeE i) :
     ∃ a b : VV m, e = s(a, b) ∧ (a.val < 2 * m ∨ b.val < 2 * m) := by
