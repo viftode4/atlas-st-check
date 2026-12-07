@@ -40,8 +40,8 @@ import Std.Tactic.BVDecide.Normalize.Prop
 
 namespace MathlibExt.GraphTheory.OpenGardenProblem46634Wanted
 
-/-- The Albertson–Berman conjecture (M. O. Albertson and D. M. Berman, 1979): every planar graph on
-`n` vertices has an induced forest with at least `n / 2` vertices. -/
+/-- The Albertson–Berman conjecture: every planar graph on `n` vertices has an induced forest with
+at least `n / 2` vertices. -/
 def conjecture : Prop :=
   ∀ (V : Type) [Fintype V] (G : SimpleGraph V), G.IsPlanar →
     ∃ S : Finset V, (G.induce (S : Set V)).IsAcyclic ∧ Fintype.card V ≤ 2 * S.card
