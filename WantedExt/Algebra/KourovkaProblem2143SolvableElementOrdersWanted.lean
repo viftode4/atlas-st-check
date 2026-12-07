@@ -7,13 +7,13 @@ LICENSE file in the root directory of this source tree.
 -/
 
 /-
-# Erdős Problem 939, finiteness question
+# Kourovka Notebook Problem 21.43
 
 This module re-exports the proved statement `conjecture_refuted`, and the definitions that moved
-with it, from `MathlibExt.NumberTheory.ErdosProblem939Question2Wanted`, along with its other import
-`Batteries.Util.ProofWanted`.
+with it, from `MathlibExt.Algebra.KourovkaProblem2143SolvableElementOrdersWanted`,
+along with its other import `Batteries.Util.ProofWanted`.
 -/
 module
 
 public import Batteries.Util.ProofWanted
-public import MathlibExt.NumberTheory.ErdosProblem939Question2Wanted
+public import MathlibExt.Algebra.KourovkaProblem2143SolvableElementOrdersWanted
