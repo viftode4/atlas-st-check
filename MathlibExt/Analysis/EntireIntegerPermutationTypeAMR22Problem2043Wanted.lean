@@ -20,6 +20,7 @@ module
 public import Mathlib.Analysis.CStarAlgebra.Classes
 public import MathlibExt.Analysis.Complex.Wiman
 import Mathlib.Algebra.Polynomial.Roots
+import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
 
 @[expose] public section
