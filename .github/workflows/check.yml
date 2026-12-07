@@ -24,3 +24,22 @@ jobs:
           name: build-log
           path: |
             build.log
+  scripts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        branch: [albertson-berman-46634, erdos-106]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: viftode4/atlas-lean
+          ref: ${{ matrix.branch }}
+          fetch-depth: 2
+      - name: Show the commit
+        run: git log --stat --format='%H %s' -1
+      - name: Copyright check against the parent
+        run: python3 scripts/check_copyright.py --base HEAD~1
+      - name: Formal-math ledger check
+        run: python3 scripts/check_formal_math_sync.py
