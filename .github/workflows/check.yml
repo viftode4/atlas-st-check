@@ -30,13 +30,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        branch: [albertson-berman-46634, erdos-106, erdos-26, erdos-331]
+        branch: [albertson-berman-46634, erdos-106]
     steps:
       - uses: actions/checkout@v4
         with:
           repository: viftode4/atlas-lean
           ref: ${{ matrix.branch }}
-          fetch-depth: 3
+          fetch-depth: 12
       - name: Show the commit
         run: git log --stat --format='%H %s' -1
       - name: Point origin/main at the upstream base
