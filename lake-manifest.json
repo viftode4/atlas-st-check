@@ -91,6 +91,6 @@
    "inputRev": "v4.36.0",
    "inherited": true,
    "configFile": "lakefile.toml"}],
- "name": "multiplier-conjecture-lean",
+ "name": "multiplier_conjecture_lean",
  "lakeDir": ".lake",
  "fixedToolchain": false}

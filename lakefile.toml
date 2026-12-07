@@ -1,4 +1,4 @@
-name = "multiplier-conjecture-lean"
+name = "multiplier_conjecture_lean"
 defaultTargets = ["MathlibExt", "AxiomCheck"]
 
 [leanOptions]
