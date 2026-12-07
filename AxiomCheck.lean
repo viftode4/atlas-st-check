@@ -1,7 +1,11 @@
 import MathlibExt.Geometry.SzemerediTrotter
 import MathlibExtTest.Geometry.SzemerediTrotter
+import MathlibExt.Geometry.RichLinesSzemerediTrotterErdosProblem1069
+import MathlibExtTest.Geometry.RichLinesSzemerediTrotterErdosProblem1069
+import WantedExt.Geometry.RichLinesSzemerediTrotterErdosProblem1069Wanted
 
 #print axioms MathlibExt.Geometry.SzemerediTrotter.szemerediTrotter
 #print axioms MathlibExt.Geometry.SzemerediTrotter.IncidenceAlgebra.szemerediTrotter_plane
 #print axioms MathlibExt.Geometry.SzemerediTrotter.IncidenceAlgebra.planeIncidenceDrawing_numCrossings_le
 #print axioms MathlibExt.Geometry.SzemerediTrotter.IncidenceAlgebra.planeIncidenceGraph_crossingNumber_le
+#print axioms MathlibExt.Geometry.RichLinesSzemerediTrotterErdosProblem1069Wanted.richLinesBound_holds
