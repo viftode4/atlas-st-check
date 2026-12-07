@@ -468,15 +468,11 @@ private lemma oneTree_card_ge {n : ℕ} (v₀ : Fin n) (A T : Finset (Sym2 (Fin 
     exact he.1
   have h4 := Finset.card_filter_add_card_filter_not (s := T) (fun e => v₀ ∈ e)
   have h5 : Nat.card ({v : Fin n | v ≠ v₀} : Set (Fin n)) = n - 1 := by
-    first
-    | (have e : ({v : Fin n | v ≠ v₀} : Set (Fin n)) = Set.univ \ {v₀} := by
-         ext v; simp
-       rw [e, Nat.card_coe_set_eq, Set.ncard_diff_singleton_of_mem (Set.mem_univ _),
-         Set.ncard_univ] <;> simp
-       done)
-    | (rw [Nat.card_eq_fintype_card, Fintype.card_subtype_compl]; simp; done)
-    | (rw [Nat.card_eq_fintype_card]; simp [Finset.filter_ne', Finset.card_erase_of_mem]; done)
-    | (rw [Nat.card_eq_fintype_card]; simp [Finset.filter_not, Finset.card_sdiff]; done)
+    have e : ({v : Fin n | v ≠ v₀} : Set (Fin n)) = Set.univ \ {v₀} := by
+      ext v; simp
+    rw [e, Nat.card_coe_set_eq, Set.ncard_sdiff_singleton_of_mem (Set.mem_univ _),
+      Set.ncard_univ]
+    simp
   omega
 
 end Ost
