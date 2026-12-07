@@ -85,8 +85,9 @@ abbrev starGraph (n : Nat) : SimpleFiniteGraph where
   decAdj := fun u v =>
     inferInstanceAs (Decidable ((u.val = 0 ∧ v.val ≠ 0) ∨ (v.val = 0 ∧ u.val ≠ 0)))
 
-/-- The graph on `n` vertices whose edges are the pairs `{2 k, 2 k + 1}`. `matchGraph 4` is `2 K_2`,
-two disjoint edges, and `matchGraph n` has at most `1` edge at every vertex. -/
+/-- The graph on `n` vertices whose edges are the pairs `{2 k, 2 k + 1}` with `2 k + 1 < n`.
+`matchGraph 4` is `2 K_2`, two disjoint edges, and every vertex of `matchGraph n` lies on at most
+one edge. -/
 abbrev matchGraph (n : Nat) : SimpleFiniteGraph where
   vertNum := n
   Adj u v := u.val / 2 = v.val / 2 ∧ u ≠ v
