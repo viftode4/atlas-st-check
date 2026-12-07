@@ -18,10 +18,19 @@ graphs). An induced forest is a vertex set whose induced subgraph is acyclic.
 -/
 module
 
-public import MathlibExt.Combinatorics.SimpleGraph.Planarity
 public import Mathlib.Combinatorics.SimpleGraph.Acyclic
-public import Mathlib.Data.Fintype.Card
-import Mathlib
+public import MathlibExt.Combinatorics.SimpleGraph.Planarity
+
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Algebra.Order.Star.Real
+import Mathlib.Analysis.Normed.Field.Basic
+import Mathlib.RingTheory.WittVector.IsPoly
+import Mathlib.Tactic.Basify
+import Mathlib.Tactic.Bound
+import Mathlib.Tactic.ENatToNat
+import Mathlib.Tactic.ReduceModChar
+import Std.Tactic.BVDecide.Normalize.BitVec
+import Std.Tactic.BVDecide.Normalize.Prop
 
 @[expose] public section
 
