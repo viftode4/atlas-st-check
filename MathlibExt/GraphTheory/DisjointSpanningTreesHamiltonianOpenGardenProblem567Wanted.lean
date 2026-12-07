@@ -718,10 +718,16 @@ private lemma oneE_hT (i : Fin m) (e : Sym2 (VV m)) (he : e ∈ oneE i) :
 end Ost
 
 /--
-Resolved false: DeVos observes on the problem page that no `k` works: in `K_{6k}` with weight `1` on
-a spanning `K_{2k,4k}` and weight `2` elsewhere, `k` edge-disjoint spanning trees of the `K_{2k,4k}`
-are successive shortest spanning trees, and their union, a subgraph of the unbalanced complete
-bipartite graph, has no Hamiltonian path. Source: Open Problem Garden, What is the smallest number
+For every `k` there are `n = 4k + 2` vertices, unit weights on the edges of `K_n` and `k`
+successive shortest spanning trees whose union has no Hamiltonian path. So no `k` works for every
+weighted complete graph: the first question has a negative answer.
+
+DeVos's comment on the problem page reaches this conclusion for all four questions with a
+different example, quoted below. The Lean proof uses another witness, described in the section on
+the proof above: its trees are Hamiltonian paths of `K_{2k}` plus stars onto the other vertices,
+and those other vertices (there are `2k + 2` of them) form an independent set of the union.
+
+Source: Open Problem Garden, What is the smallest number
 of disjoint spanning trees made a graph Hamiltonian (node 567; B. Goldengorin),
 http://www.openproblemgarden.org/op/what_is_the_smallest_number_of_disjoint_spanning_trees_made_a_graph_hamiltonian;
 resolution: M. DeVos, comment 'Is this statement correct?' (September 10th, 2007) on the Open
@@ -730,10 +736,6 @@ the edges between {1, ..., 2k} and {2k+1, ..., 6k} (a K_{2k,4k}, which has k edg
 trees by Nash-Williams' theorem) and weight 2 on the other edges; the procedure may choose all k
 trees inside the K_{2k,4k}, whose union has no Hamiltonian path,
 http://www.openproblemgarden.org/op/what_is_the_smallest_number_of_disjoint_spanning_trees_made_a_graph_hamiltonian.
-
-Lean proof: unit weights on `K_{4k+2}` with `k` pairwise edge-disjoint trees (a different witness
-from DeVos's, see the section on the proof above): the union has an independent set of `2k + 2`
-vertices, too many for a Hamiltonian path or cycle on `4k + 2` vertices.
 -/
 theorem spanningTreesGiveHamiltonianPath_refuted :
     ¬ spanningTreesGiveHamiltonianPath := by
@@ -742,9 +744,16 @@ theorem spanningTreesGiveHamiltonianPath_refuted :
     (h (4 * k + 2) (fun _ => 1) (fun _ => one_pos) _ (Ost.treeE_succ k))
 
 /--
-Resolved false: DeVos's example (`K_{6k}`, weight `1` on a spanning `K_{2k,4k}`, `2` elsewhere)
-shows that no `k` works for any of the four questions; the union of the `k` chosen trees lies in the
-`K_{2k,4k}`, so it has no Hamiltonian path, shortest or not. Source: Open Problem Garden, What is
+For every `k` there are `n = 4k + 2` vertices, unit weights on the edges of `K_n` and `k`
+successive shortest spanning trees whose union has no Hamiltonian path at all, shortest or not. So
+no `k` works for every weighted complete graph: the second question has a negative answer.
+
+DeVos's comment on the problem page reaches this conclusion for all four questions with a
+different example, quoted below. The Lean proof uses another witness, described in the section on
+the proof above: its trees are Hamiltonian paths of `K_{2k}` plus stars onto the other vertices,
+and those other vertices (there are `2k + 2` of them) form an independent set of the union.
+
+Source: Open Problem Garden, What is
 the smallest number of disjoint spanning trees made a graph Hamiltonian (node 567; B. Goldengorin),
 http://www.openproblemgarden.org/op/what_is_the_smallest_number_of_disjoint_spanning_trees_made_a_graph_hamiltonian;
 resolution: M. DeVos, comment 'Is this statement correct?' (September 10th, 2007) on the Open
@@ -753,10 +762,6 @@ the edges between {1, ..., 2k} and {2k+1, ..., 6k} (a K_{2k,4k}, which has k edg
 trees by Nash-Williams' theorem) and weight 2 on the other edges; the procedure may choose all k
 trees inside the K_{2k,4k}, whose union has no Hamiltonian path,
 http://www.openproblemgarden.org/op/what_is_the_smallest_number_of_disjoint_spanning_trees_made_a_graph_hamiltonian.
-
-Lean proof: unit weights on `K_{4k+2}` with `k` pairwise edge-disjoint trees (a different witness
-from DeVos's, see the section on the proof above): the union has an independent set of `2k + 2`
-vertices, too many for a Hamiltonian path or cycle on `4k + 2` vertices.
 -/
 theorem spanningTreesGiveShortestHamiltonianPath_refuted :
     ¬ spanningTreesGiveShortestHamiltonianPath := by
@@ -765,10 +770,17 @@ theorem spanningTreesGiveShortestHamiltonianPath_refuted :
   exact (Ost.not_ham_union (Ost.treeE : Fin k → _) Ost.treeE_hT).1 ⟨a, b, p, hp⟩
 
 /--
-Resolved false: DeVos states on the problem page that no `k` gives a positive answer to any of the
-four questions, Question 3 included; the example his comment works out (for spanning trees) is
-`K_{6k}` with weight `1` on a spanning `K_{2k,4k}` and `2` elsewhere, and no subgraph of the
-unbalanced `K_{2k,4k}` has a Hamiltonian cycle. Source: Open Problem Garden, What is the smallest
+For every `k` there are `n = 4k + 2` vertices, a special vertex `v₀`, unit weights on the edges of
+`K_n` and `k` successive shortest 1-trees with special vertex `v₀` whose union has no Hamiltonian
+cycle. So no `k` works for every weighted complete graph: the third question has a negative
+answer.
+
+DeVos's comment on the problem page reaches this conclusion for all four questions with a
+different example, quoted below. The Lean proof uses another witness, described in the section on
+the proof above: its trees are Hamiltonian paths of `K_{2k}` plus stars onto the other vertices,
+and those other vertices (there are `2k + 2` of them) form an independent set of the union.
+
+Source: Open Problem Garden, What is the smallest
 number of disjoint spanning trees made a graph Hamiltonian (node 567; B. Goldengorin),
 http://www.openproblemgarden.org/op/what_is_the_smallest_number_of_disjoint_spanning_trees_made_a_graph_hamiltonian;
 resolution: M. DeVos, comment 'Is this statement correct?' (September 10th, 2007) on the Open
@@ -777,10 +789,6 @@ the edges between {1, ..., 2k} and {2k+1, ..., 6k} (a K_{2k,4k}, which has k edg
 trees by Nash-Williams' theorem) and weight 2 on the other edges; the procedure may choose all k
 trees inside the K_{2k,4k}, whose union has no Hamiltonian path,
 http://www.openproblemgarden.org/op/what_is_the_smallest_number_of_disjoint_spanning_trees_made_a_graph_hamiltonian.
-
-Lean proof: unit weights on `K_{4k+2}` with `k` pairwise edge-disjoint trees (a different witness
-from DeVos's, see the section on the proof above): the union has an independent set of `2k + 2`
-vertices, too many for a Hamiltonian path or cycle on `4k + 2` vertices.
 -/
 theorem oneTreesGiveHamiltonianCycle_refuted :
     ¬ oneTreesGiveHamiltonianCycle := by
@@ -789,10 +797,17 @@ theorem oneTreesGiveHamiltonianCycle_refuted :
     (h (4 * k + 2) (Ost.hubV k) (fun _ => 1) (fun _ => one_pos) _ (Ost.oneE_succ k))
 
 /--
-Resolved false: DeVos states on the problem page that no `k` gives a positive answer to any of the
-four questions, Question 4 included; the example his comment works out (for spanning trees) is
-`K_{6k}` with weight `1` on a spanning `K_{2k,4k}` and `2` elsewhere, and no subgraph of the
-unbalanced `K_{2k,4k}` contains a Hamiltonian cycle, shortest or not. Source: Open Problem Garden,
+For every `k` there are `n = 4k + 2` vertices, a special vertex `v₀`, unit weights on the edges of
+`K_n` and `k` successive shortest 1-trees with special vertex `v₀` whose union has no Hamiltonian
+cycle at all, shortest or not. So no `k` works for every weighted complete graph: the fourth
+question has a negative answer.
+
+DeVos's comment on the problem page reaches this conclusion for all four questions with a
+different example, quoted below. The Lean proof uses another witness, described in the section on
+the proof above: its trees are Hamiltonian paths of `K_{2k}` plus stars onto the other vertices,
+and those other vertices (there are `2k + 2` of them) form an independent set of the union.
+
+Source: Open Problem Garden,
 What is the smallest number of disjoint spanning trees made a graph Hamiltonian (node 567; B.
 Goldengorin),
 http://www.openproblemgarden.org/op/what_is_the_smallest_number_of_disjoint_spanning_trees_made_a_graph_hamiltonian;
@@ -802,10 +817,6 @@ the edges between {1, ..., 2k} and {2k+1, ..., 6k} (a K_{2k,4k}, which has k edg
 trees by Nash-Williams' theorem) and weight 2 on the other edges; the procedure may choose all k
 trees inside the K_{2k,4k}, whose union has no Hamiltonian path,
 http://www.openproblemgarden.org/op/what_is_the_smallest_number_of_disjoint_spanning_trees_made_a_graph_hamiltonian.
-
-Lean proof: unit weights on `K_{4k+2}` with `k` pairwise edge-disjoint trees (a different witness
-from DeVos's, see the section on the proof above): the union has an independent set of `2k + 2`
-vertices, too many for a Hamiltonian path or cycle on `4k + 2` vertices.
 -/
 theorem oneTreesGiveShortestHamiltonianCycle_refuted :
     ¬ oneTreesGiveShortestHamiltonianCycle := by
