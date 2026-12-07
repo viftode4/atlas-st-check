@@ -26,3 +26,27 @@ jobs:
           path: |
             build.log
             min.log
+  scripts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        branch: [mirrored-room-0009]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: viftode4/atlas-lean
+          ref: ${{ matrix.branch }}
+          fetch-depth: 3
+      - name: Show the commit
+        run: git log --stat --format='%H %s' -1
+      - name: Point origin/main at the upstream base
+        run: |
+          git log --format='%H' | head -4
+          git update-ref refs/remotes/origin/main 8f0192d677028b79dd11a6ddbfb184fc5f3166d1
+          git merge-base HEAD origin/main
+      - name: Copyright check against the upstream base
+        run: python3 scripts/check_copyright.py --base 8f0192d677028b79dd11a6ddbfb184fc5f3166d1
+      - name: Formal-math ledger check
+        run: python3 scripts/check_formal_math_sync.py --base 8f0192d677028b79dd11a6ddbfb184fc5f3166d1
