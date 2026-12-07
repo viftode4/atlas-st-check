@@ -156,13 +156,13 @@ namespace Ost
 /-- Distance from the root `i` along the cycle of length `2m`. -/
 private def dst (m i v : ℕ) : ℕ := if i ≤ v then v - i else v + 2 * m - i
 
-/-- Parent dstance in the zigzag path. -/
+/-- Parent distance in the zigzag path. -/
 private def dpar (m d : ℕ) : ℕ := if d ≤ 1 then 0 else if d ≤ m then 2 * m + 1 - d else 2 * m - d
 
-/-- The vertex at dstance `d` from the root `i`. -/
+/-- The vertex at distance `d` from the root `i`. -/
 private def vtx (m i d : ℕ) : ℕ := if i + d < 2 * m then i + d else i + d - 2 * m
 
-/-- Position of the vertex at dstance `d` along the zigzag path. -/
+/-- Position of the vertex at distance `d` along the zigzag path. -/
 private def pos (m d : ℕ) : ℕ := if d = 0 then 0 else if d ≤ m then 2 * d - 1 else 2 * (2 * m - d)
 
 /-- Parent of `v` in tree `i`. -/
