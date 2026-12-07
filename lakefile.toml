@@ -1,0 +1,21 @@
+name = "weighted_union_set_lean"
+defaultTargets = ["MathlibExt", "AxiomCheck"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+pp.unicode.fun = true
+weak.linter.mathlibStandardSet = true
+weak.linter.style.header = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "MathlibExt"
+globs = ["MathlibExt.+"]
+
+[[lean_lib]]
+name = "AxiomCheck"
