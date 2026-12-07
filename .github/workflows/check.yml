@@ -47,4 +47,4 @@ jobs:
       - name: Copyright check against the upstream base
         run: python3 scripts/check_copyright.py --base fa4d5f056bd2b77bc77c17525b987f51a42d1cdb
       - name: Formal-math ledger check
-        run: python3 scripts/check_formal_math_sync.py
+        run: python3 scripts/check_formal_math_sync.py --base fa4d5f056bd2b77bc77c17525b987f51a42d1cdb
