@@ -220,6 +220,10 @@ private lemma cls_par {m i v : ℕ} (hi : i < m) (hv : v < 2 * m) (hvi : v ≠ i
   unfold cls vtx dpar dst at *
   split_ifs at * <;> omega
 
+end Ost
+
+namespace Ost
+
 private lemma isTree_of_parent {V : Type*} [Finite V] (G : SimpleGraph V) (r : V)
     (par : V → V) (ρ : V → ℕ) (hρ : ∀ v, v ≠ r → ρ (par v) < ρ v)
     (hadj : ∀ v, v ≠ r → G.Adj v (par v))
@@ -267,6 +271,10 @@ private lemma isTree_of_parent {V : Type*} [Finite V] (G : SimpleGraph V) (r : V
   rw [Nat.card_eq_fintype_card] at h1 ⊢
   have : 0 < Fintype.card V := Fintype.card_pos_iff.2 ⟨r⟩
   omega
+
+end Ost
+
+namespace Ost
 
 private def hd {V : Type*} (q : V → Prop) [DecidablePred q] : List V → ℕ
   | [] => 0
@@ -321,6 +329,12 @@ private lemma not_hamCycle {n : ℕ} (H : SimpleGraph (Fin n)) (I : Finset (Fin 
     ¬ ∃ (a : Fin n) (p : H.Walk a a), p.IsHamiltonianCycle := by
   rintro ⟨a, p, hp⟩
   exact not_hamPath H I hI hc ⟨_, _, p.tail, hp.isHamiltonian_tail⟩
+
+end Ost
+
+namespace Ost
+
+variable {m : ℕ}
 
 private abbrev VV (m : ℕ) := Fin (4 * m + 2)
 
@@ -401,6 +415,12 @@ private lemma ownS_treeE {z : ℕ} (hz : ∀ v : VV m, v.val ≠ z) (i : Fin m) 
   obtain ⟨v, hv, rfl⟩ := (mem_treeE i e).1 he
   exact own_par i v hv (hz v)
 
+end Ost
+
+namespace Ost
+
+variable {m : ℕ}
+
 private lemma sub_complete {z : ℕ} (T : Fin m → Finset (Sym2 (VV m)))
     (hnd : ∀ i e, e ∈ T i → ¬ e.IsDiag) (hown : ∀ i e, e ∈ T i → ownS m z e = i) (i : Fin m) :
     T i ⊆ completeEdges (4 * m + 2) \ (Finset.univ.filter (· < i)).biUnion T := by
@@ -451,6 +471,12 @@ private lemma oneTree_card_ge {n : ℕ} (v₀ : Fin n) (A T : Finset (Sym2 (Fin 
     rw [Nat.card_eq_fintype_card]
     simp
   omega
+
+end Ost
+
+namespace Ost
+
+variable {m : ℕ}
 
 private lemma treeE_nondiag (i : Fin m) (e : Sym2 (VV m)) (he : e ∈ treeE i) : ¬ e.IsDiag := by
   obtain ⟨v, hv, rfl⟩ := (mem_treeE i e).1 he
@@ -568,6 +594,12 @@ private lemma hubE_card (i : Fin m) : (hubE i).card = 2 := by
   · have := congrArg Fin.val h
     simp only at this
     omega
+
+end Ost
+
+namespace Ost
+
+variable {m : ℕ}
 
 private lemma parF_ne_hub (i : Fin m) (v : VV m) : parF i v ≠ hubV m := by
   intro h
