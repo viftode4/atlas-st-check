@@ -1,5 +1,5 @@
 {
   "rows": [
-    {"path": "MathlibExt/GraphTheory/DisjointSpanningTreesHamiltonianOpenGardenProblem567Wanted.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "9c4d43e5e6c884285ca1f76462d5a68e59e2d988f0b4e5431fb872adc9fb8090", "rationale": "Moved the definitions from WantedExt/GraphTheory/DisjointSpanningTreesHamiltonianOpenGardenProblem567Wanted.lean when the four refutations `spanningTreesGiveHamiltonianPath_refuted`, `spanningTreesGiveShortestHamiltonianPath_refuted`, `oneTreesGiveHamiltonianCycle_refuted` and `oneTreesGiveShortestHamiltonianCycle_refuted` were proved, preserving their names and namespace."}
+    {"path": "MathlibExt/GraphTheory/DisjointSpanningTreesHamiltonianOpenGardenProblem567Wanted.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "e7b4e29e7d9b607ab82c9a0f3de2880714f3c5a625984ef82de632bb20709382", "rationale": "Moved the definitions from WantedExt/GraphTheory/DisjointSpanningTreesHamiltonianOpenGardenProblem567Wanted.lean when the four refutations `spanningTreesGiveHamiltonianPath_refuted`, `spanningTreesGiveShortestHamiltonianPath_refuted`, `oneTreesGiveHamiltonianCycle_refuted` and `oneTreesGiveShortestHamiltonianCycle_refuted` were proved, preserving their names and namespace."}
   ]
 }
