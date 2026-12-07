@@ -30,7 +30,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        branch: [albertson-berman-46634, erdos-106]
+        branch: [linden-2043]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,9 +42,9 @@ jobs:
       - name: Point origin/main at the upstream base
         run: |
           git log --format='%H' | head -4
-          git update-ref refs/remotes/origin/main fa4d5f056bd2b77bc77c17525b987f51a42d1cdb
+          git update-ref refs/remotes/origin/main 2ad3174227de761d00a1151ad6bd8703c5eaef53
           git merge-base HEAD origin/main
       - name: Copyright check against the upstream base
-        run: python3 scripts/check_copyright.py --base fa4d5f056bd2b77bc77c17525b987f51a42d1cdb
+        run: python3 scripts/check_copyright.py --base 2ad3174227de761d00a1151ad6bd8703c5eaef53
       - name: Formal-math ledger check
-        run: python3 scripts/check_formal_math_sync.py --base fa4d5f056bd2b77bc77c17525b987f51a42d1cdb
+        run: python3 scripts/check_formal_math_sync.py --base 2ad3174227de761d00a1151ad6bd8703c5eaef53
