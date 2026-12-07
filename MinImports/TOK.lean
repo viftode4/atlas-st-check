@@ -55,11 +55,11 @@ the source when every floor point is illuminated.
 /-!
 ### The room and the refutation
 
-`everyPointIlluminatesEveryPoint_refuted` exhibits a rectilinear room. Its floor is the interior of
-the union of the 19 closed unit squares whose lower left corners are listed in `cellSet`; the
-boundary is one simple polygon with 36 sides (`room`, built from the squares by `PolygonalRoom`'s
-fields), and the two floor points are `(0, 0)` and `(4, 0)`, where four squares meet. The proof is
-an unfolding argument, in the following steps.
+`everyPointIlluminatesEveryPoint_refuted` exhibits a rectilinear room. Its floor is the interior
+of the union of the 19 closed unit squares whose lower left corners are listed in `cellSet`; the
+boundary is one simple polygon with 36 unit walls and 34 corners (`room`, built from the squares
+by `PolygonalRoom`'s fields), and the two floor points are `(0, 0)` and `(4, 0)`, where four
+squares meet. The proof is an unfolding argument, in the following steps.
 
 * The room has three properties (`Hyp`, shown for `room` in `hyp_room`). A locally straight wall
   point lies on a horizontal or a vertical line with an integer coordinate (`tangent`). An integer
@@ -508,11 +508,11 @@ private lemma lattice_hit (R : PolygonalRoom) (H : Hyp R) (n : ℕ) (pt tan : �
       rw [h0] at hptj
       have e1 : pa = Ya := by
         have := congrArg (fun v : Plane => v 0) hptj
-        simp at this
+        simp only [mk_zero] at this
         exact_mod_cast this
       have e2 : pb = Yb := by
         have := congrArg (fun v : Plane => v 1) hptj
-        simp at this
+        simp only [mk_one] at this
         exact_mod_cast this
       exact hYnot ⟨e1 ▸ hpa, e2 ▸ hpb⟩
     · obtain ⟨i, rfl⟩ : ∃ i, j = i + 1 := ⟨j - 1, by omega⟩
@@ -1420,7 +1420,7 @@ private lemma edge_frontier {e : Edge} (he : e ∈ BE) {p : Plane} (hp : p ∈ e
     p ∈ frontier room.inside := by
   have hU : IsOpen U := isOpen_interior
   have h := edge_sub_frontier he hp
-  show p ∈ frontier U
+  change p ∈ frontier U
   rw [hU.frontier_eq]
   exact h
 
@@ -1615,17 +1615,18 @@ private theorem no_path (R : PolygonalRoom) (H : Hyp R) (pa pb qa qb : ℤ) (hpa
 floor is the interior of the union of the 19 closed unit squares with lower left corners
 `(-2, -3)`, `(-2, -2)`, `(-2, 0)`, `(-1, -2)`, `(-1, -1)`, `(-1, 0)`, `(-1, 1)`, `(0, -1)`,
 `(0, 0)`, `(1, 0)`, `(1, 1)`, `(2, 0)`, `(3, -1)`, `(3, 0)`, `(3, 1)`, `(4, -2)`, `(4, -1)`,
-`(4, 0)`, `(5, -1)` (a rectilinear polygon with 36 sides), no light path with any finite number
-of reflections joins the floor point `(0, 0)` to the floor point `(4, 0)`, and the two points
-are distinct, so `(0, 0)` does not illuminate `(4, 0)`. As in `LightPath`, light is reflected only
-at locally straight wall points and is absorbed at the corners of the polygon. This is a room
-checked directly in Lean by unfolding the light path to a straight line; it is not claimed to be
-Tokarsky's own room. Source: D. Eppstein, The Geometry Junkyard: Open Problems, item 'Mirrored
-room illumination'; the existence of polygonal rooms with two points that do not illuminate
-each other is due to G. W. Tokarsky, Polygonal rooms not illuminable from every point, Amer.
-Math. Monthly 102 (1995), no. 10, 867-879, DOI 10.1080/00029890.1995.12004679, and to M.
-Boshernitzan, as recalled by S. Lelièvre, T. Monteil and B. Weiss, Everything is illuminated,
-Geom. Topol. 20 (2016), arXiv:1407.2975, https://arxiv.org/abs/1407.2975. -/
+`(4, 0)`, `(5, -1)` (a rectilinear polygon whose boundary has 36 unit walls and 34 corners), no
+light path with any finite number of reflections joins the floor point `(0, 0)` to the floor point
+`(4, 0)`, and the two points are distinct, so `(0, 0)` does not illuminate `(4, 0)`. As in
+`LightPath`, light is reflected only at locally straight wall points and is absorbed at the
+corners of the polygon. This is a room checked directly in Lean by unfolding the light path to a
+straight line; it is not claimed to be Tokarsky's own room. Source: D. Eppstein, The Geometry
+Junkyard: Open Problems, item 'Mirrored room illumination'; the existence of polygonal rooms with
+two points that do not illuminate each other is due to G. W. Tokarsky, Polygonal rooms not
+illuminable from every point, Amer. Math. Monthly 102 (1995), no. 10, 867-879, DOI
+10.1080/00029890.1995.12004679, and to M. Boshernitzan, as recalled by S. Lelièvre, T. Monteil and
+B. Weiss, Everything is illuminated, Geom. Topol. 20 (2016), arXiv:1407.2975,
+https://arxiv.org/abs/1407.2975. -/
 theorem everyPointIlluminatesEveryPoint_refuted : ¬ everyPointIlluminatesEveryPoint := by
   intro h
   have key := h room (mk ((0 : ℤ) : ℝ) ((0 : ℤ) : ℝ)) src0 (mk ((4 : ℤ) : ℝ) ((0 : ℤ) : ℝ)) src4
