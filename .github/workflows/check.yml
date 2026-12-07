@@ -16,7 +16,7 @@ jobs:
           elan toolchain install "$(cat lean-toolchain)"
           lake exe cache get
           set -o pipefail
-          lake build AxiomCheck 2>&1 | tee build.log
+          /usr/bin/time -v lake build AxiomCheck 2>&1 | tee build.log
       - name: Upload log
         if: always()
         uses: actions/upload-artifact@v4
