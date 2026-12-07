@@ -30,7 +30,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        branch: [opg-567-spanning-trees]
+        branch: [list-total-colouring-noel]
     steps:
       - uses: actions/checkout@v4
         with:
