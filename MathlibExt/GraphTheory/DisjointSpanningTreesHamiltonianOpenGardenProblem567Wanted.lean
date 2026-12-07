@@ -445,7 +445,7 @@ private lemma card_le_of_tree {V : Type*} [Fintype V] (T : Finset (Sym2 V))
     rw [Nat.card_coe_set_eq, ← Set.ncard_coe_finset T]
     apply Set.ncard_le_ncard _ (Finset.finite_toSet T)
     rw [SimpleGraph.edgeSet_fromEdgeSet]
-    exact Set.diff_subset
+    exact Set.sdiff_subset
   have e : Nat.card V = Fintype.card V := Nat.card_eq_fintype_card
   omega
 
@@ -463,18 +463,20 @@ private lemma oneTree_card_ge {n : ℕ} (v₀ : Fin n) (A T : Finset (Sym2 (Fin 
     apply Set.ncard_le_ncard _ (Finset.finite_toSet _)
     rw [hG, SimpleGraph.edgeSet_fromEdgeSet]
     intro e he
-    simp only [Set.mem_diff, Set.mem_setOf_eq] at he
+    simp only [Set.mem_sdiff, Set.mem_ofPred_eq] at he
     simp only [Finset.coe_filter]
     exact he.1
   have h4 := Finset.card_filter_add_card_filter_not (s := T) (fun e => v₀ ∈ e)
   have h5 : Nat.card ({v : Fin n | v ≠ v₀} : Set (Fin n)) = n - 1 := by
     first
-    | (rw [Nat.card_eq_fintype_card]; simp)
     | (have e : ({v : Fin n | v ≠ v₀} : Set (Fin n)) = Set.univ \ {v₀} := by
          ext v; simp
        rw [e, Nat.card_coe_set_eq, Set.ncard_diff_singleton_of_mem (Set.mem_univ _),
-         Set.ncard_univ]
-       simp)
+         Set.ncard_univ] <;> simp
+       done)
+    | (rw [Nat.card_eq_fintype_card, Fintype.card_subtype_compl]; simp; done)
+    | (rw [Nat.card_eq_fintype_card]; simp [Finset.filter_ne', Finset.card_erase_of_mem]; done)
+    | (rw [Nat.card_eq_fintype_card]; simp [Finset.filter_not, Finset.card_sdiff]; done)
   omega
 
 end Ost
