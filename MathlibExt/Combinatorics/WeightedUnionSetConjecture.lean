@@ -1244,7 +1244,8 @@ theorem weightedUnionSetConjecture_refuted : ¬ WeightedUnionSetConjecture := by
   obtain ⟨x, hx⟩ := h V w hw
   obtain ⟨hnn, -, -, A0, hA0⟩ := hw
   have htot : 0 < ∑ A, w A :=
-    Finset.sum_pos' (fun A _ => hnn A) ⟨A0, Finset.mem_univ _, lt_of_le_of_ne (hnn A0) (Ne.symm hA0)⟩
+    Finset.sum_pos' (fun A _ => hnn A)
+      ⟨A0, Finset.mem_univ _, lt_of_le_of_ne (hnn A0) (Ne.symm hA0)⟩
   have h1 : c * ∑ A, w A ≤ ∑ A ∈ univ.filter (fun A : Finset V => x ∈ A), w A :=
     (le_div_iff₀ htot).1 hx
   exact absurd (hlt x) (not_lt.2 h1)
