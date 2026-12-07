@@ -268,7 +268,7 @@ private lemma isTree_of_parent {V : Type*} [Finite V] (G : SimpleGraph V) (r : V
       _ ≤ (Finset.univ.erase r).card := Finset.card_image_le
       _ = Fintype.card V - 1 := by
           rw [Finset.card_erase_of_mem (Finset.mem_univ r), Finset.card_univ]
-  rw [Nat.card_eq_fintype_card] at h1 ⊢
+  have e : Nat.card V = Fintype.card V := Nat.card_eq_fintype_card
   have : 0 < Fintype.card V := Fintype.card_pos_iff.2 ⟨r⟩
   omega
 
@@ -367,7 +367,7 @@ private lemma treeE_isTree (i : Fin m) :
     (SimpleGraph.fromEdgeSet (treeE i : Set (Sym2 (VV m)))).IsTree := by
   refine isTree_of_parent _ (rootF i) (parF i) (fun v => rk m i v.val) ?_ ?_ ?_
   · intro v hv
-    exact rk_par i.2 (fun h => hv (Fin.ext h))
+    exact rk_par (m := m) (i := i.val) (v := v.val) i.2 (fun h => hv (Fin.ext h))
   · intro v hv
     rw [SimpleGraph.fromEdgeSet_adj]
     exact ⟨(mem_treeE i _).2 ⟨v, hv, rfl⟩, (parF_ne i v hv).symm⟩
@@ -446,7 +446,7 @@ private lemma card_le_of_tree {V : Type*} [Fintype V] (T : Finset (Sym2 V))
     apply Set.ncard_le_ncard _ (Finset.finite_toSet T)
     rw [SimpleGraph.edgeSet_fromEdgeSet]
     exact Set.diff_subset
-  rw [Nat.card_eq_fintype_card] at h1
+  have e : Nat.card V = Fintype.card V := Nat.card_eq_fintype_card
   omega
 
 private lemma oneTree_card_ge {n : ℕ} (v₀ : Fin n) (A T : Finset (Sym2 (Fin n)))
@@ -467,9 +467,14 @@ private lemma oneTree_card_ge {n : ℕ} (v₀ : Fin n) (A T : Finset (Sym2 (Fin 
     simp only [Finset.coe_filter]
     exact he.1
   have h4 := Finset.card_filter_add_card_filter_not (s := T) (fun e => v₀ ∈ e)
-  have h5 : Nat.card {v : Fin n // v ∈ {v | v ≠ v₀}} = n - 1 := by
-    rw [Nat.card_eq_fintype_card]
-    simp
+  have h5 : Nat.card ({v : Fin n | v ≠ v₀} : Set (Fin n)) = n - 1 := by
+    first
+    | (rw [Nat.card_eq_fintype_card]; simp)
+    | (have e : ({v : Fin n | v ≠ v₀} : Set (Fin n)) = Set.univ \ {v₀} := by
+         ext v; simp
+       rw [e, Nat.card_coe_set_eq, Set.ncard_diff_singleton_of_mem (Set.mem_univ _),
+         Set.ncard_univ]
+       simp)
   omega
 
 end Ost
@@ -497,9 +502,9 @@ private lemma treeE_succ (m : ℕ) :
   have h1 := card_le_of_tree T' hT'
   have h2 := treeE_card i
   rw [Fintype.card_fin] at h1
-  rw [weight, weight, Finset.sum_const, Finset.sum_const, nsmul_eq_mul, nsmul_eq_mul, mul_one,
-    mul_one]
-  exact_mod_cast (by omega : (treeE i).card ≤ T'.card)
+  have key : (treeE i).card ≤ T'.card := by omega
+  simp only [weight, Finset.sum_const, nsmul_eq_mul, mul_one]
+  exact_mod_cast key
 
 private def subE (i : Fin m) : Finset (Sym2 (VV m)) :=
   ((Finset.univ.erase (rootF i)).erase (hubV m)).image (fun v => s(v, parF i v))
@@ -526,9 +531,8 @@ private lemma mem_hubE (i : Fin m) (e : Sym2 (VV m)) :
 
 private lemma hub_ne_root (i : Fin m) : hubV m ≠ rootF i := by
   intro h
-  have := congrArg Fin.val h
+  have h' : 2 * m = i.val := congrArg Fin.val h
   have := i.2
-  simp only [hubV, rootF] at *
   omega
 
 private lemma hub_not_mem_sub (i : Fin m) (e : Sym2 (VV m)) (he : e ∈ subE i) : hubV m ∉ e := by
@@ -536,9 +540,8 @@ private lemma hub_not_mem_sub (i : Fin m) (e : Sym2 (VV m)) (he : e ∈ subE i) 
   rw [Sym2.mem_iff]
   rintro (h | h)
   · exact hv h.symm
-  · have h1 := congrArg Fin.val h
-    have h2 := parF_lt i v
-    simp only [hubV, parF_val] at h1 h2
+  · have h1 : 2 * m = par m i.val v.val := congrArg Fin.val h
+    have h2 : par m i.val v.val < 2 * m := parF_lt i v
     omega
 
 private lemma oneE_nondiag (i : Fin m) (e : Sym2 (VV m)) (he : e ∈ oneE i) : ¬ e.IsDiag := by
@@ -546,12 +549,15 @@ private lemma oneE_nondiag (i : Fin m) (e : Sym2 (VV m)) (he : e ∈ oneE i) : �
   · obtain ⟨v, hv, -, rfl⟩ := (mem_subE i e).1 h
     rw [Sym2.mk_isDiag_iff]
     exact (parF_ne i v hv).symm
-  · rcases (mem_hubE i e).1 h with rfl | rfl <;>
+  · have := i.2
+    rcases (mem_hubE i e).1 h with rfl | rfl
     · rw [Sym2.mk_isDiag_iff]
       intro h
-      have := congrArg Fin.val h
-      have := i.2
-      simp only [hubV] at *
+      have h' : 2 * i.val = 2 * m := congrArg Fin.val h
+      omega
+    · rw [Sym2.mk_isDiag_iff]
+      intro h
+      have h' : 2 * i.val + 1 = 2 * m := congrArg Fin.val h
       omega
 
 private lemma ownS_oneE (i : Fin m) (e : Sym2 (VV m)) (he : e ∈ oneE i) : ownS m (2 * m) e = i := by
@@ -590,9 +596,10 @@ private lemma hubE_card (i : Fin m) : (hubE i).card = 2 := by
   intro h
   rw [Sym2.eq_iff] at h
   have := i.2
-  rcases h with ⟨h, -⟩ | ⟨h, -⟩ <;>
-  · have := congrArg Fin.val h
-    simp only at this
+  rcases h with ⟨h, -⟩ | ⟨h, -⟩
+  · have h' : 2 * i.val = 2 * i.val + 1 := congrArg Fin.val h
+    omega
+  · have h' : 2 * i.val = 2 * m := congrArg Fin.val h
     omega
 
 end Ost
@@ -614,7 +621,8 @@ private lemma oneE_isOneTree (i : Fin m) (A : Finset (Sym2 (VV m))) (hA : oneE i
   refine isTree_of_parent _ ⟨rootF i, (hub_ne_root i).symm⟩
     (fun x => ⟨parF i x.1, parF_ne_hub i x.1⟩) (fun x => rk m i x.1.val) ?_ ?_ ?_
   · intro x hx
-    exact rk_par i.2 (fun h => hx (Subtype.ext (Fin.ext h)))
+    exact rk_par (m := m) (i := i.val) (v := x.1.val) i.2
+      (fun h => hx (Subtype.ext (Fin.ext h)))
   · intro x hx
     have hx1 : x.1 ≠ rootF i := fun h => hx (Subtype.ext h)
     have hx2 : x.1 ≠ hubV m := x.2
@@ -658,18 +666,22 @@ private lemma oneE_succ (m : ℕ) :
   intro T' hT'
   have h1 := oneTree_card_ge _ _ _ hT'
   have h2 := oneE_card i
-  rw [weight, weight, Finset.sum_const, Finset.sum_const, nsmul_eq_mul, nsmul_eq_mul, mul_one,
-    mul_one]
-  exact_mod_cast (by omega : (oneE i).card ≤ T'.card)
+  have key : (oneE i).card ≤ T'.card := by omega
+  simp only [weight, Finset.sum_const, nsmul_eq_mul, mul_one]
+  exact_mod_cast key
 
 private lemma mem_Ici (u : VV m) : u ∈ Finset.Ici (hubV m) ↔ 2 * m ≤ u.val := by
-  rw [Finset.mem_Ici, Fin.le_def]
-  exact Iff.rfl
+  first
+  | exact Finset.mem_Ici.trans Iff.rfl
+  | (rw [Finset.mem_Ici, Fin.le_def]; exact Iff.rfl)
+  | simp [Finset.mem_Ici, Fin.le_def, hubV]
 
 private lemma card_Ici (m : ℕ) : (Finset.Ici (hubV m)).card = 2 * m + 2 := by
-  rw [Fin.card_Ici]
-  change 4 * m + 2 - 2 * m = 2 * m + 2
-  omega
+  first
+  | (rw [Fin.card_Ici]
+     change 4 * m + 2 - 2 * m = 2 * m + 2
+     omega)
+  | (simp [hubV]; omega)
 
 private lemma not_ham_union (T : Fin m → Finset (Sym2 (VV m)))
     (hT : ∀ i e, e ∈ T i → ∃ a b : VV m, e = s(a, b) ∧ (a.val < 2 * m ∨ b.val < 2 * m)) :
