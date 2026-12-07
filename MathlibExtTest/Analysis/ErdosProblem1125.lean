@@ -34,7 +34,7 @@ example : ¬ IsF 2 (fun i : ℕ => -(i : ℝ)) := by
 
 /-- A step of size one puts `0` in `H^(2)` for `H = {1, 2}`. -/
 example : (0 : ℝ) ∈ HSetPowSet 2 ({1, 2} : Set ℝ) := by
-  show HSetPow 2 ({1, 2} : Set ℝ) 0
+  change HSetPow 2 ({1, 2} : Set ℝ) 0
   refine HSetPow.step 1 one_pos ?_
   intro i hi₁ hi₂
   apply HSetPow.base
