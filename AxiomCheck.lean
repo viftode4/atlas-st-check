@@ -1,0 +1,7 @@
+import MathlibExt.Combinatorics.DifferenceSetMultiplierConjecture
+
+open MathlibExt.Combinatorics.DifferenceSetMultiplierConjecture
+
+#print axioms Koelsch.isDifferenceSet
+#print axioms Koelsch.not_isMultiplier_two
+#print axioms multiplierConjecture_refuted
